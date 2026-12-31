@@ -9,45 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-  <style>
-    /* Electrical & simulation additions — intentionally use the Academy's existing visual language. */
-    .electrical-art { position: relative; overflow: hidden; }
-    .electrical-art .electrical-symbol {
-      position: absolute; inset: 0; display: grid; place-items: center;
-      font-family: "Space Grotesk", sans-serif; font-size: clamp(4rem, 8vw, 6.5rem);
-      font-weight: 600; line-height: 1; color: rgba(255,255,255,.88);
-      text-shadow: 0 0 32px rgba(80,220,220,.35); z-index: 1;
-    }
-    .electrical-art .art-label { z-index: 2; }
-    .electrical-package-section { scroll-margin-top: 100px; }
-    .electrical-package-panel {
-      display: grid; grid-template-columns: minmax(250px,.78fr) minmax(0,1.22fr);
-      gap: clamp(24px,4vw,56px); padding: clamp(24px,4vw,48px);
-      border: 1px solid var(--line, rgba(255,255,255,.12));
-      border-radius: var(--radius-lg, 22px);
-      background: linear-gradient(135deg, rgba(91,88,220,.10), rgba(31,190,190,.055));
-    }
-    .electrical-package-intro { align-self: start; position: sticky; top: 110px; }
-    .electrical-package-intro h3 { margin: 18px 0 12px; font-size: clamp(1.55rem,2.5vw,2.2rem); line-height: 1.15; }
-    .electrical-package-intro p, .electrical-tools-note p { color: var(--muted, #a4a8b8); line-height: 1.75; }
-    .package-meta { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0; }
-    .package-meta span { padding: 8px 11px; border: 1px solid var(--line, rgba(255,255,255,.12)); border-radius: 999px; font-size: .68rem; letter-spacing: .08em; }
-    .electrical-module-list { display: grid; gap: 0; }
-    .electrical-module { display: grid; grid-template-columns: 38px 1fr; gap: 14px; padding: 17px 0; border-bottom: 1px solid var(--line, rgba(255,255,255,.12)); }
-    .electrical-module:first-child { padding-top: 0; }
-    .electrical-module:last-child { border-bottom: 0; padding-bottom: 0; }
-    .electrical-module > span { color: var(--accent, #75e2dc); font: 600 .78rem "Space Grotesk", sans-serif; padding-top: 4px; }
-    .electrical-module h4 { margin: 0 0 6px; font-size: 1rem; }
-    .electrical-module p { margin: 0; color: var(--muted, #a4a8b8); font-size: .9rem; line-height: 1.65; }
-    .electrical-tools-note { margin-top: 20px; padding: 20px 24px; border-left: 2px solid var(--accent, #75e2dc); background: rgba(255,255,255,.025); }
-    .electrical-tools-note strong { font-family: "Space Grotesk", sans-serif; }
-    .electrical-tools-note p { margin: 8px 0 0; font-size: .9rem; }
-    @media (max-width: 760px) {
-      .electrical-package-panel { grid-template-columns: 1fr; }
-      .electrical-package-intro { position: static; }
-    }
-  </style>
+  <link rel="stylesheet" href="academy.css">
 
 </head>
 <body>
@@ -67,7 +29,7 @@
   <main>
     <section class="hero section-wrap" id="home">
       <div class="hero-copy">
-        <div class="eyebrow"><span class="eyebrow-line"></span> THE NEXT GENERATION OF TECH LEARNING</div>
+        
         <h1>Don't just learn tech.<br><span class="gradient-text">Build what's next.</span></h1>
         <p class="hero-lede">Practical AI, Python, automation and electrical simulation skills for people who want to create real things — not just collect certificates.</p>
         <div class="hero-actions">
@@ -75,26 +37,25 @@
           <a class="button button-ghost" href="#method"><span class="play-icon">▶</span> How learning works</a>
         </div>
         <div class="hero-proof">
-          <div class="avatar-stack"><span>A</span><span>R</span><span>S</span><span>+</span></div>
+          
           <div><strong>Learn by doing</strong><small>Mentored projects · Practical skills · Portfolio</small></div>
         </div>
       </div>
-      <div class="hero-visual" aria-label="Abstract AI network illustration">
-        <div class="orb orb-one"></div><div class="orb orb-two"></div>
-        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="orbit orbit-c"></div>
-        <div class="core"><div class="core-inner">D<span>AI</span></div></div>
-        <div class="float-card float-top"><span class="mini-icon purple">✳</span><div><b>AI + Human</b><small>Learning support</small></div></div>
-        <div class="float-card float-bottom"><span class="mini-icon cyan">⌘</span><div><b>Build projects</b><small>Show what you know</small></div></div>
-        <div class="visual-caption">YOUR IDEAS, IN MOTION.</div>
+      <div class="scope">
+        <div class="scope-head"><b>Live signal lab</b><span id="readout" aria-live="polite"></span></div>
+        <canvas id="wave" role="img" aria-label="Animated oscilloscope waveform"></canvas>
+        <div class="scope-controls">
+          <button type="button" data-wave="sine" aria-pressed="true">Sine</button><button type="button" data-wave="square" aria-pressed="false">Square</button><button type="button" data-wave="rectified" aria-pressed="false">Rectified</button>
+          <label>Frequency <input type="range" id="freq" min="1" max="8" value="3"></label>
+        </div>
       </div>
-      <div class="hero-bottom"><span>01 / LEARN</span><span class="hero-bottom-line"></span><span>02 / BUILD</span><span class="hero-bottom-line"></span><span>03 / GROW</span></div>
-    </section>
+      </section>
 
     <section class="ticker" aria-label="Topics"><div class="ticker-track"><span>ARTIFICIAL INTELLIGENCE</span><i>✳</i><span>PYTHON DEVELOPMENT</span><i>✳</i><span>DATA SCIENCE</span><i>✳</i><span>AI AUTOMATION</span><i>✳</i><span>ELECTRICAL SIMULATION</span><i>✳</i><span>PCB DESIGN</span><i>✳</i><span>REAL-WORLD PROJECTS</span><i>✳</i><span>ARTIFICIAL INTELLIGENCE</span><i>✳</i><span>PYTHON DEVELOPMENT</span><i>✳</i></div></section>
 
     <section class="section section-wrap" id="programs">
       <div class="section-heading">
-        <div><div class="eyebrow">01 — EXPLORE YOUR PATH</div><h2>Skills that move<br><span class="gradient-text">you forward.</span></h2></div>
+        <div><h2>Skills that move<br><span class="gradient-text">you forward.</span></h2></div>
         <p>Choose a starting point. Every program is designed around guided practice, useful projects and a clear learning path.</p>
       </div>
       <div class="course-grid" id="courseGrid">
@@ -139,7 +100,7 @@
     <section class="section section-wrap electrical-package-section" id="electrical-package">
       <div class="section-heading">
         <div>
-          <div class="eyebrow">NEW — ELECTRICAL ENGINEERING LEARNING TRACK</div>
+          
           <h2>Understand circuits.<br><span class="gradient-text">Simulate. Design. Build.</span></h2>
         </div>
         <p>A structured learning package that brings electrical fundamentals and electronics simulation together. Learn the concepts, test your designs virtually and apply them through guided mini-projects.</p>
@@ -169,7 +130,7 @@
     </section>
 
     <section class="why-section" id="why"><div class="section-wrap">
-      <div class="section-heading"><div><div class="eyebrow">02 — THE DRONSKI DIFFERENCE</div><h2>More than videos.<br><span class="gradient-text">A learning system.</span></h2></div><p>We combine structured lessons with human guidance and practical work, so learners can turn knowledge into skills they can demonstrate.</p></div>
+      <div class="section-heading"><div><h2>More than videos.<br><span class="gradient-text">A learning system.</span></h2></div><p>We combine structured lessons with human guidance and practical work, so learners can turn knowledge into skills they can demonstrate.</p></div>
       <div class="feature-grid">
         <div class="feature-card"><span class="feature-icon">⌘</span><span class="feature-index">01</span><h3>Learn by building</h3><p>Apply each concept through exercises and guided projects instead of only watching lessons.</p></div>
         <div class="feature-card"><span class="feature-icon">◎</span><span class="feature-index">02</span><h3>Guided doubt support</h3><p>Get help when you are stuck through scheduled mentor sessions and a supportive learning community.</p></div>
@@ -179,7 +140,7 @@
     </div></section>
 
     <section class="section section-wrap" id="method">
-      <div class="section-heading"><div><div class="eyebrow">03 — YOUR LEARNING JOURNEY</div><h2>From curious to<br><span class="gradient-text">capable.</span></h2></div><p>A simple, supportive path that helps you make progress and demonstrate what you have learned.</p></div>
+      <div class="section-heading"><div><h2>From curious to<br><span class="gradient-text">capable.</span></h2></div><p>A simple, supportive path that helps you make progress and demonstrate what you have learned.</p></div>
       <div class="journey">
         <div class="journey-step"><span class="step-no">01</span><div class="step-dot"></div><div><h3>Choose your path</h3><p>Pick a program that matches your current level and goal.</p></div></div>
         <div class="journey-step"><span class="step-no">02</span><div class="step-dot"></div><div><h3>Learn the foundations</h3><p>Build understanding through guided lessons and bite-sized practice.</p></div></div>
@@ -192,7 +153,7 @@
       <div class="section-wrap">
         <div class="section-heading pricing-heading">
           <div>
-            <div class="eyebrow">04 — INVEST IN YOUR NEXT SKILL</div>
+            
             <h2>Choose your learning<br><span class="gradient-text">pathway.</span></h2>
           </div>
           <p>Start with a focused module, build practical experience, or explore a specialised engineering track. We’ll help you confirm the right batch and learning plan before you enrol.</p>
@@ -310,16 +271,16 @@
           <a href="#register">Talk to our team <span>↗</span></a>
         </div>
 
-        <p class="fine-print pricing-disclaimer">Prices shown are sample launch prices, not a live checkout offer. Confirm taxes, refund terms, batch dates and final fees before publishing or accepting payment. Electrical & Electronics Simulation pricing and final inclusions are shared after an enquiry.</p>
+        <p class="fine-print pricing-disclaimer">Prices are indicative. Final fees, taxes, batch dates and refund terms are confirmed before payment. Electrical &amp; Electronics Simulation pricing is shared after an enquiry.</p>
       </div>
     </section>
 
     <section class="assistant-section"><div class="section-wrap assistant-wrap">
-      <div><div class="eyebrow">06 — YOUR STUDY COMPANION</div><h2>Meet your <span class="gradient-text">AI learning</span><br>assistant.</h2><p>Not sure where to begin? Ask for a learning path, project ideas or a simple explanation. This demo assistant provides general guidance; it is not a substitute for a mentor.</p><button class="button button-primary" id="openAssistant">Try the assistant ↗</button></div>
+      <div><h2>Meet your <span class="gradient-text">AI learning</span><br>assistant.</h2><p>Not sure where to begin? Ask for a learning path, project ideas or a simple explanation. This demo assistant provides general guidance; it is not a substitute for a mentor.</p><button class="button button-primary" id="openAssistant">Try the assistant ↗</button></div>
       <div class="assistant-preview"><div class="assistant-window"><div class="assistant-window-top"><span class="assistant-dot"></span><span>DRONSKI / STUDY COMPANION</span><span class="online-label">DEMO</span></div><div class="chat-bubble bot-bubble">Hi! 👋 I'm your Dronski study companion. What would you like to learn today?</div><div class="chat-bubble user-bubble">I am new to Python. Where should I start?</div><div class="chat-bubble bot-bubble">Start with variables, data types and simple input/output. Then practise conditions, loops and functions. Build a small project after each topic.</div><div class="fake-input">Ask a learning question… <span>↗</span></div></div></div>
     </div></section>
 
-    <section class="section section-wrap faq-section" id="faq"><div class="section-heading"><div><div class="eyebrow">07 — GOOD TO KNOW</div><h2>Questions, <span class="gradient-text">answered.</span></h2></div><p>Need something else? Send us an enquiry and we'll help clarify.</p></div>
+    <section class="section section-wrap faq-section" id="faq"><div class="section-heading"><div><h2>Questions, <span class="gradient-text">answered.</span></h2></div><p>Need something else? Send us an enquiry and we'll help clarify.</p></div>
       <div class="faq-list">
         <details><summary>Do I need prior coding experience? <span>＋</span></summary><p>No. Some programs are designed for beginners. Check the entry level listed for each course before enrolling.</p></details>
         <details><summary>Are the courses live or recorded? <span>＋</span></summary><p>Delivery can vary by program and batch. Contact us for the current schedule and whether recordings or live sessions are included.</p></details>
@@ -329,15 +290,27 @@
         <details><summary>What is included in the Electrical & Electronics Simulation package? <span>＋</span></summary><p>The proposed track covers electrical foundations, electronic circuits, circuit simulation, introductory power-electronics topics, PCB design workflow and guided mini-projects. The exact software, project scope and batch inclusions will be confirmed by our team.</p></details>
       </div>
     </section>
+    <section class="register" id="register"><div class="section-wrap register-wrap">
+      <div><h2>Send an enquiry</h2><p>Tell us what you want to learn. We’ll confirm the batch, fee and refund terms before any payment.</p></div>
+      <form id="enquiryForm">
+        <label>Name<input name="name" required autocomplete="name"></label>
+        <label>Phone<input name="phone" type="tel" required autocomplete="tel"></label>
+        <label>Email<input name="email" type="email" required autocomplete="email"></label>
+        <label>Program<select name="program" id="program"><option>AI Tools &amp; Prompting</option><option>Python from Zero</option><option>Data Science Essentials</option><option>AI &amp; Workflow Automation</option><option>Electrical &amp; Electronics Simulation Package</option><option>Explore</option><option>Build</option><option>Custom / Team Training</option></select></label>
+        <label class="wide">Message<textarea name="message" rows="3"></textarea></label>
+        <button class="button button-primary wide">Open email to send</button>
+        <p class="wide" id="formNote" role="status">This opens your email app. Or write to dronskipvtltd@gmail.com.</p>
+      </form>
+    </div></section>
   </main>
 
   <footer class="footer" id="contact"><div class="section-wrap">
     <div class="footer-main"><div><a class="brand footer-brand" href="#home"><span class="brand-mark">D<span>.</span></span><span class="brand-copy">DRONSKI <small>ACADEMY</small></span></a><p>Learn. Build. Innovate.<br>Practical technology education for a changing world.</p></div><div class="footer-links"><div><b>Explore</b><a href="#programs">Programs</a><a href="#electrical-package">Electrical + Simulation</a><a href="#why">Why Dronski</a><a href="#pricing">Pricing</a></div><div><b>Get in touch</b><a href="#register">Student enquiry</a><a href="mailto:dronskipvtltd@gmail.com">dronskipvtltd@gmail.com</a><a href="https://dronski.in" target="_blank" rel="noopener">Dronski.in ↗</a></div></div></div>
-    <div class="footer-bottom"><span>© <span id="year"></span> Dronski Academy. All rights reserved.</span><span>Built for curious minds.</span><a href="privacy.html">Privacy notice</a><a href="admin.html">Admin</a></div>
+    <div class="footer-bottom"><span>© <span id="year"></span> Dronski Academy. All rights reserved.</span><span>Built for curious minds.</span><a href="privacy.html">Privacy notice</a></div>
   </div></footer>
 
   <div class="assistant-modal" id="assistantModal" aria-hidden="true"><div class="assistant-dialog"><div class="dialog-head"><div><span class="assistant-dot"></span><b>Dronski AI Study Companion</b><small>Learning guidance demo</small></div><button id="closeAssistant" aria-label="Close assistant">×</button></div><div class="chat-messages" id="chatMessages"><div class="chat-message bot">Hello! Tell me your current level and what you want to learn. I can suggest a starting path.</div></div><div class="suggestions"><button data-prompt="I am a complete beginner. Give me a 30-day Python learning plan.">Python beginner plan</button><button data-prompt="Suggest three beginner-friendly AI projects.">AI project ideas</button><button data-prompt="Give me a beginner roadmap for electrical and electronics simulation.">Electrical simulation roadmap</button><button data-prompt="What should I learn before starting data science?">Data science roadmap</button></div><form id="assistantForm" class="chat-entry"><input id="assistantInput" placeholder="Ask a learning question…" autocomplete="off" required><button aria-label="Send message">↗</button></form><p class="assistant-disclaimer">Demo responses are generated locally. Connect a secure AI API backend for live AI answers.</p></div></div>
   <div class="toast" id="toast" role="status"></div>
-  <script src="script.js"></script>
+  <script src="academy.js"></script>
 </body>
 </html>
