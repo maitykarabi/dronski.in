@@ -11,10 +11,10 @@ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let type='sine', t=0;
 function draw(){
   const w=cv.width=cv.clientWidth, h=cv.height=cv.clientHeight;
-  ctx.strokeStyle='#1b2a55';
+  ctx.strokeStyle='#16291c';
   for(let x=0;x<=w;x+=w/10){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke()}
   for(let y=0;y<=h;y+=h/6){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke()}
-  ctx.strokeStyle='#3ee6d0';ctx.lineWidth=3;ctx.beginPath();
+  ctx.strokeStyle='#b4f477';ctx.lineWidth=3;ctx.beginPath();
   for(let x=0;x<=w;x++){
     let v=Math.sin(x/w*freq.value*2*Math.PI-t);
     if(type==='square')v=Math.sign(v);
