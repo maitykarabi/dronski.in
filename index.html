@@ -1,546 +1,623 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Dronski Academy — learn AI, Python, data science, automation, electrical engineering and simulation through practical projects.">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#080e0b">
-  <title>Dronski Academy — Learn. Build. Innovate.</title>
+
+  <title>Dronski | Engineering a Smarter Future</title>
+  <meta name="description" content="Discover Dronski — exploring drone technology, artificial intelligence, smart agriculture, renewable energy and technology education through Dronski Academy.">
+  <meta name="keywords" content="Dronski, drone technology, AI, smart agriculture, renewable energy, solar MPPT, technology education, Dronski Academy">
+  <link rel="canonical" href="https://dronski.in/">
+
+  <meta property="og:title" content="Dronski | Engineering a Smarter Future">
+  <meta property="og:description" content="Technology, intelligence and innovation for a smarter tomorrow.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://dronski.in/">
+  <meta property="og:image" content="https://dronski.in/public/assests/agri-drone.jpg">
+
+  <link rel="icon" href="public/assests/favicon.png">
+  <link rel="stylesheet" href="styles.css">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <style>
-:root{--ink:#08120d;--paper:#0d1912;--card:#122019;--blue:#b4f477;--cyan:#b4f477;--amber:#b4f477;--text:#f3f5ef;--muted:#a5b2a8;--line:#b4f47726}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:90px}
-body{font:16px/1.65 "DM Sans",sans-serif;background:var(--paper);color:var(--text);overflow-x:hidden}
-h1,h2,h3,h4,.brand,.price{font-family:"Manrope",sans-serif;line-height:1.15}
-h1{font-size:clamp(2.5rem,5.2vw,4.4rem);letter-spacing:-.03em}
-h2{font-size:clamp(1.9rem,3.6vw,3rem);letter-spacing:-.02em}
-h3{font-size:1.3rem;margin:8px 0}
-a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}button{cursor:pointer}ul{list-style:none}
-:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
-.section-wrap{width:min(1180px,92%);margin:auto}
-.section,.register-wrap,.why-section>div,.pricing-section>div{padding-block:88px}
-.announcement{background:var(--blue);color:#fff;text-align:center;padding:7px 12px;font-size:.86rem}
-.pulse,.pricing-live-dot,.assistant-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--cyan);margin-right:8px;animation:pulse 2s infinite}
-@keyframes pulse{50%{opacity:.3}}
-.site-header{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:14px 4%;background:var(--ink);color:#fff;border-bottom:1px solid #ffffff1c}
-.brand{display:flex;gap:10px;align-items:center;font-weight:700}.brand small{display:block;font-size:.65rem;color:var(--cyan);letter-spacing:.2em}
-.brand-mark{background:var(--blue);border-radius:10px;padding:6px 11px;font-size:1.3rem}.brand-mark span{color:var(--cyan)}
-nav{display:flex;gap:22px;align-items:center;font-size:.92rem}nav a:hover{color:var(--cyan)}
-.nav-cta{background:#fff;color:var(--ink);padding:9px 16px;border-radius:8px}
-.menu-toggle{display:none;background:none;border:0;color:#fff;font-size:1.6rem}
-.hero{width:100%;padding:80px max(4%,calc((100% - 1180px)/2));display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;color:#fff;background:var(--ink) linear-gradient(#ffffff0a 1px,transparent 1px) 0 0/100% 36px}
-.hero>*,.register-wrap>*,.assistant-wrap>*{min-width:0}
-.gradient-text{color:var(--blue)}.hero .gradient-text{color:var(--cyan)}
-.hero-lede{color:#a9b5aa;font-size:1.13rem;margin:22px 0 30px;max-width:52ch}
-.hero-actions{display:flex;gap:12px;flex-wrap:wrap}.hero-proof{margin-top:30px}.hero-proof small{display:block;color:#a9b5aa}
-.button{display:inline-block;padding:13px 22px;border-radius:9px;border:1px solid currentColor;font-weight:700;text-align:center;transition:transform .2s}
-.button:hover{transform:translateY(-2px)}.button-primary{background:var(--blue);border-color:var(--blue);color:#fff}
-.hero .button-primary{background:var(--cyan);border-color:var(--cyan);color:var(--ink)}
-.scope{background:#060d09;border:1px solid #1d3925;border-radius:18px;padding:18px;box-shadow:0 30px 70px #0008}
-.scope-head{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}#readout{color:var(--amber)}
-#wave{display:block;width:100%;height:280px;margin:12px 0}
-.scope-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.scope button,.suggestions button{background:none;border:1px solid #1d3925;color:inherit;border-radius:7px;padding:7px 12px}
-.scope button[aria-pressed=true]{background:var(--cyan);color:var(--ink)}
-.scope label{margin-left:auto;font-size:.85rem}.scope input{accent-color:var(--cyan);vertical-align:middle}
-.ticker{background:var(--amber);overflow:hidden;white-space:nowrap;padding:13px 0;font-weight:700;font-size:.85rem}
-.ticker-track{display:inline-block;animation:scroll 32s linear infinite}.ticker-track>*{margin:0 18px;font-style:normal}.ticker:hover .ticker-track{animation-play-state:paused}
-@keyframes scroll{to{transform:translateX(-50%)}}
-.section-heading{display:flex;justify-content:space-between;align-items:end;gap:32px;margin-bottom:38px}.section-heading p{max-width:46ch;color:var(--muted)}
-.course-grid,.feature-grid,.pricing-grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(255px,1fr))}
-.course-card,.feature-card,.price-card,.electrical-package-panel,details{background:var(--card);border:1px solid var(--line);border-radius:14px}
-.course-card,.feature-card,.price-card{padding:22px;transition:border-color .2s,box-shadow .2s}
-.course-card:hover,.price-card:hover{border-color:var(--blue);box-shadow:0 14px 34px #b4f47722}
-.course-card,.course-content,.price-card{display:flex;flex-direction:column}.course-content{flex:1}
-.course-top,.course-meta,.course-bottom,.pricing-card-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:.75rem;color:var(--muted)}
-.course-tag{color:var(--blue);font-weight:700}
-.course-art{height:110px;margin:14px 0;border-radius:10px;background:var(--ink);color:var(--cyan);display:grid;place-items:center;font:700 1rem "Manrope"}
-.course-art>img{display:none}
-.course-bottom{margin-top:auto;padding-top:18px;align-items:center;font-size:1rem;color:var(--ink)}
-.text-link{background:none;border:0;color:var(--blue);font-weight:700}
-.fine-print{font-size:.8rem;color:var(--muted);margin-top:20px}
-.electrical-package-panel{display:grid;grid-template-columns:.8fr 1.2fr;gap:40px;padding:34px}
-.package-meta{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0;font-size:.75rem}.package-meta span{border:1px solid var(--line);border-radius:20px;padding:5px 10px}
-.electrical-module{display:flex;gap:16px;padding:13px 0;border-bottom:1px solid var(--line)}.electrical-module>span{color:var(--blue);font-weight:700}
-.electrical-tools-note{margin-top:20px;border-left:4px solid var(--amber);padding:6px 18px}
-.why-section,.assistant-section,.register{background:var(--ink);color:#fff}
-.why-section p,.assistant-section p,.register p{color:#a9b5aa}.why-section .gradient-text,.assistant-section .gradient-text{color:var(--cyan)}
-.why-section .feature-card{background:#122019;border-color:#1d3925}.feature-icon{font-size:1.6rem;color:var(--cyan)}.feature-index{float:right;opacity:.5}
-.journey{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}.journey-step{border-top:3px solid var(--blue);padding-top:16px}.step-no{color:var(--blue);font-weight:700}
-.pricing-section{background:#0b160f}.pricing-intro-line{margin-bottom:24px;display:flex;gap:16px;flex-wrap:wrap}
-.price-featured{border:2px solid var(--blue)}.popular-ribbon,.pricing-new-label{color:var(--blue);font-weight:700;font-size:.75rem}
-.price{font-size:2rem;font-weight:700}.price span{font-size:.85rem;color:var(--muted)}
-.pricing-price-wrap{margin:16px 0}.pricing-price-caption,.pricing-includes-label{font-size:.72rem;color:var(--muted)}
-.price-card li{padding:5px 0}.price-card li::before{content:"✓ ";color:var(--blue)}.full-button{margin-top:auto}.price-card ul{margin-bottom:18px}.pricing-card-footnote{font-size:.8rem;color:var(--muted);margin-top:10px}
-.pricing-assurance{display:flex;gap:20px;align-items:center;flex-wrap:wrap;background:var(--card);border-radius:14px;padding:22px;margin-top:24px}.pricing-assurance>div:nth-child(2){flex:1;min-width:220px}
-.assistant-wrap,.register-wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;padding-block:80px}.assistant-wrap p{margin:16px 0 24px}
-.assistant-window,.assistant-dialog{background:#fff;color:var(--ink);border-radius:16px;padding:20px}
-.assistant-window-top,.dialog-head{display:flex;justify-content:space-between;gap:10px;font-size:.8rem}
-.chat-bubble,.chat-message,.fake-input{padding:10px 14px;border-radius:10px;background:var(--paper);margin-top:10px}
-.user-bubble,.chat-message.user{background:var(--blue);color:#fff;margin-left:15%}
-.faq-list{display:grid;gap:10px}details{padding:16px 20px}summary{cursor:pointer;font-weight:700;list-style:none}summary span{float:right}details[open] span{transform:rotate(45deg)}details p{margin-top:10px;color:var(--muted)}
-form label{display:block;font-size:.88rem}#enquiryForm{display:grid;grid-template-columns:1fr 1fr;gap:14px}.wide{grid-column:1/-1}
-input:not([type=range]),select,textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
-.footer{background:#060d09;color:#fff;padding:54px 0 24px}.footer-main,.footer-links,.footer-bottom{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap}.footer-links a{display:block;color:#a9b5aa}.footer-bottom{margin-top:36px;font-size:.8rem}
-.assistant-modal{position:fixed;inset:0;background:#060d09cc;z-index:30;display:none;place-items:center;padding:16px}.assistant-modal.open{display:grid}
-.assistant-dialog{width:min(480px,100%);max-height:90vh;overflow:auto}.dialog-head small{display:block}.dialog-head button{border:0;background:none;font-size:1.5rem}
-.chat-messages{max-height:250px;overflow:auto;margin-bottom:12px}.suggestions{display:flex;flex-wrap:wrap;gap:6px}.chat-entry{display:flex;gap:8px;margin-top:12px}.chat-entry button{background:var(--blue);color:#fff;border:0;border-radius:8px;padding:0 16px}.assistant-disclaimer{font-size:.75rem;margin-top:8px}
-.toast{display:none}
-@media(max-width:980px){.menu-toggle{display:block}nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--ink);flex-direction:column;padding:20px}nav.open{display:flex}
-.hero,.electrical-package-panel,.assistant-wrap,.register-wrap{grid-template-columns:1fr}.section-heading{display:block}.section-heading p{margin-top:14px}}
-@media(max-width:560px){#enquiryForm{grid-template-columns:1fr}.scope label{margin-left:0}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-/* dronski.in theme */
-.announcement,.button-primary,.hero .button-primary,.brand-mark,.chat-entry button,.user-bubble,.chat-message.user{background:var(--blue);color:#10180e}
-.button{border-radius:3px;font-weight:800;font-size:.85rem}
-.scope,.course-card,.feature-card,.price-card,.electrical-package-panel,details,.pricing-assurance,.assistant-window,.assistant-dialog{border-radius:4px}
-.assistant-window,.assistant-dialog{background:var(--card);color:var(--text);border:1px solid var(--line)}
-.nav-cta{background:var(--blue);color:#10180e;border-radius:3px}nav .nav-cta:hover{color:#10180e}
-.course-art{background:#0b160f;border:1px solid var(--line)}.course-bottom{color:var(--text)}
-input:not([type=range]),select,textarea{background:#0b160f;color:var(--text);border-radius:3px}
-.register,.why-section{border-block:1px solid var(--line)}
-.brand img{height:40px;width:auto}
-/* v3: dronski.in layout */
-.announcement{background:#060d09;color:var(--muted);border-bottom:1px solid var(--line)}
-.site-header{padding:18px 6%;background:#08120df5}
-.hero{position:relative;isolation:isolate;min-height:88vh;display:flex;align-items:center;background:#08120d;padding-block:100px;overflow:hidden}
-.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
-.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#050e09f7,#050e09d9 48%,#050e0957),linear-gradient(0deg,#050e09e6,transparent 35%)}
-.hero-copy{max-width:760px}h1{font-size:clamp(2.6rem,6.4vw,5.6rem);font-weight:800}
-.label{color:var(--blue)!important;font-size:.8rem;font-weight:700;margin-bottom:14px}
-.section,.why-section>div,.pricing-section>div{padding-block:110px}
-.section-heading{border-bottom:1px solid var(--line);padding-bottom:32px;margin-bottom:44px}
-.course-grid{grid-template-columns:repeat(6,1fr)}.course-card{grid-column:span 2;padding:0;overflow:hidden}.course-card:nth-child(-n+2){grid-column:span 3}
-.course-top{padding:16px 22px}.course-content{padding:22px}
-.course-art{height:230px;margin:0;border:0;border-radius:0;position:relative;overflow:hidden}
-.course-art>img{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
-.course-card:hover img{transform:scale(1.05)}
-.art-label{position:absolute;left:16px;bottom:12px;background:#08120de6;padding:4px 10px;font-size:.75rem}
-.electrical-package-section .scope{margin-bottom:24px}
-@media(max-width:980px){.course-card,.course-card:nth-child(n){grid-column:1/-1}}
-/* v4: animated packages */
-.course-grid{align-items:start}
-.anim{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:10px;background:radial-gradient(circle,#1b3020,#08120d 75%);color:var(--blue)}
-.anim i{font-style:normal}
-.type{flex-direction:column;align-items:flex-start;padding:0 28px;font:14px/1.6 monospace}
-.type i{white-space:nowrap;overflow:hidden;max-width:100%;animation:typing 6s steps(24) infinite both}
-@keyframes typing{0%{clip-path:inset(0 100% 0 0)}20%,85%{clip-path:inset(0 0 0 0)}100%{clip-path:inset(0 0 0 0);opacity:0}}
-.bars{align-items:flex-end;padding-bottom:58px}
-.bars i{width:24px;height:130px;background:var(--blue);transform-origin:bottom;animation:grow 1.6s ease-in-out infinite alternate}
-@keyframes grow{from{transform:scaleY(.2)}to{transform:scaleY(1)}}
-.flow i{border:2px solid var(--blue);border-radius:4px;padding:14px;animation:light 2.4s infinite}
-.flow i+i{margin-left:30px;position:relative}.flow i+i::before{content:"→";position:absolute;left:-29px}
-@keyframes light{30%{background:var(--blue);color:#10180e}60%{background:transparent}}
-.anim svg{width:90%;fill:none;stroke:var(--blue);stroke-width:3;stroke-dasharray:14 6;animation:dash 1s linear infinite}
-@keyframes dash{to{stroke-dashoffset:-20}}
-.syllabus{margin-top:14px;padding:12px 14px;background:#0b160f}.syllabus ol{margin:10px 0 0 18px;font-size:.9rem}.syllabus p{font-size:.85rem}
-.fit{margin:10px 0;font-size:.9rem}.meter{display:flex;gap:5px}.meter i{flex:1;height:5px;background:#1d3925}.meter i.on{background:var(--blue);animation:pulse 2s infinite}
-.pack-title{margin-bottom:18px}.packs{align-items:start}.pack h3{margin-bottom:10px}.pack .full-button{margin-top:14px}.pack-note{margin:14px 0 40px}
-.pack-art{background:#08120d;margin:-22px -22px 18px;padding:14px}.pack-art svg{display:block;width:100%;height:150px;fill:none;stroke:#b4f477;stroke-width:2}
-.flux{stroke-dasharray:8 7;animation:dash 1.2s linear infinite}.spin{transform-origin:100px 55px;animation:turn 3s linear infinite}.spin.slow{animation-duration:8s}
-.coil{animation:coil 1.2s infinite}@keyframes turn{to{transform:rotate(360deg)}}@keyframes coil{0%,35%{fill:#b4f477}36%,100%{fill:transparent}}
-.pack-art text{fill:#f3f5ef;stroke:none;font:10px sans-serif;text-anchor:middle}
-.bonus{margin:6px 0 10px;padding:7px 10px;border:1px dashed var(--blue);color:var(--blue);font-size:.85rem;font-weight:700}
-.intern{background:var(--blue);color:#08120d;padding:70px 0}.intern .section-wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px}.intern .label,.intern .fine-print{color:#08120d!important}.intern p{margin:14px 0}
-.intern .button{background:#08120d;border-color:#08120d;color:#b4f477}.intern ol{margin-left:22px}.intern li{padding:12px 0;border-bottom:1px solid #08120d33}.intern .fine-print{grid-column:1/-1;margin:0}
-.bundle{margin-top:20px;padding:16px 20px;border:2px solid var(--blue)}.pack .price{margin-top:12px}
-@media(max-width:980px){.intern .section-wrap{grid-template-columns:1fr}}
-.ticker,.ticker *{color:#08120d}
-</style>
-
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
+
 <body>
-  <div class="announcement"><span class="pulse"></span> Admissions open · New practical AI & Python batches</div>
-  <header class="site-header">
-    <a class="brand" href="#home" aria-label="Dronski Academy home">
-      <img src="https://dronski.in/public/assests/logo.png" alt="Dronski"><span class="brand-copy"><small>ACADEMY</small></span>
+
+  <!-- NAVIGATION -->
+  <header class="site-header" id="top">
+    <a class="logo" href="#home" aria-label="Dronski home">
+      <img src="public/assests/logo.png" alt="Dronski">
     </a>
-    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
-    <nav id="mainNav">
-      <a href="#programs">Programs</a><a href="#internship">Internship</a><a href="#ai-packages">AI packages</a><a href="#electrical-package">Electrical + Simulation</a><a href="#why">Why Dronski</a><a href="#method">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
-      <a class="nav-cta" href="#register">Get started <span>↗</span></a>
+
+    <button class="menu-button" id="menuButton"
+      aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="navigation" id="navigation">
+      <a href="#home">Home</a>
+      <a href="#about">Who We Are</a>
+      <a href="#domains">Our Domains</a>
+      <a href="#approach">Our Approach</a>
+      <a href="academy/">Academy</a>
+      <a href="#contact">Contact</a>
+      <a class="nav-button" href="academy/">Explore Academy <span>↗</span></a>
     </nav>
   </header>
 
   <main>
-    <section class="hero section-wrap" id="home">
-      <video class="hero-video" src="https://dronski.in/public/assests/video.mp4" poster="https://dronski.in/public/assests/agri-drone.jpg" autoplay muted loop playsinline aria-hidden="true"></video>
-      <div class="hero-copy">
-        
-        <h1>Don't just learn tech.<br><span class="gradient-text">Build what's next.</span></h1>
-        <p class="hero-lede">Practical AI, Python, automation and electrical simulation skills for people who want to create real things — not just collect certificates.</p>
-        <div class="hero-actions">
-          <a class="button button-primary" href="#programs">Explore programs <span>↗</span></a>
-          <a class="button button-ghost" href="#method"><span class="play-icon">▶</span> How learning works</a>
-        </div>
-        <div class="hero-proof">
-          
-          <div><strong>Learn by doing</strong><small>Mentored projects · Practical skills · Portfolio</small></div>
-        </div>
-      </div>
-      
-      </section>
 
-    <section class="ticker" aria-label="Topics"><div class="ticker-track"><span>ARTIFICIAL INTELLIGENCE</span><i>✳</i><span>PYTHON DEVELOPMENT</span><i>✳</i><span>DATA SCIENCE</span><i>✳</i><span>AI AUTOMATION</span><i>✳</i><span>ELECTRICAL SIMULATION</span><i>✳</i><span>PCB DESIGN</span><i>✳</i><span>REAL-WORLD PROJECTS</span><i>✳</i><span>ARTIFICIAL INTELLIGENCE</span><i>✳</i><span>PYTHON DEVELOPMENT</span><i>✳</i></div></section>
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <video class="hero-video" autoplay muted loop playsinline
+        poster="public/assests/agriculture.jpg">
+        <source src="public/assests/video.mp4" type="video/mp4">
+      </video>
 
-    <section class="intern" id="internship"><div class="section-wrap"><div><p class="label">Internship opportunity</p><h2>Top 3 in every batch solve real problems at Dronski.</h2>
-      <p>A 3-month internship working on live challenges, plus certificates.</p><a class="button button-primary" href="#register">Join the next batch</a></div>
-      <ol><li><b>Learn and get assessed:</b> final project 60%, assessments 25%, participation 15%.</li><li><b>Top 3 are selected</b> from each program batch.</li><li><b>3-month internship</b> with a mentor, followed by an internship certificate.</li><li><b>Every learner</b> who completes the program receives a completion certificate.</li></ol>
-      <p class="fine-print">No fee for the internship. Eligibility, location, work mode and any stipend are shared before the batch starts.</p></div></section>
-    <section class="section section-wrap" id="programs">
-      <div class="section-heading">
-        <div><p class="label">01 / Programs</p><h2>Skills that move<br><span class="gradient-text">you forward.</span></h2></div>
-        <p>Choose a starting point. Every program is designed around guided practice, useful projects and a clear learning path.</p>
+      <div class="hero-shade"></div>
+      <div class="hero-grid"></div>
+
+      <div class="hero-content">
+        <div class="hero-kicker">
+          <span class="status-dot"></span>
+          TECHNOLOGY · INTELLIGENCE · INNOVATION
+        </div>
+
+        <h1>
+          Engineering<br>
+          a <span>smarter</span><br>
+          tomorrow.
+        </h1>
+
+        <p class="hero-text">
+          We explore the possibilities of emerging technology
+          to create practical solutions for a changing world.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="#domains" class="button button-green">
+            Explore Our Domains <span>↗</span>
+          </a>
+          <a href="academy/" class="button button-glass">
+            Discover Dronski Academy <span>↗</span>
+          </a>
+        </div>
       </div>
-      <div class="course-grid" id="courseGrid">
-        <article class="course-card featured-course">
-          <div class="course-top"><span class="course-tag">MOST POPULAR</span><span class="course-number">01</span></div>
-          <div class="course-art"><div class="anim type"><i class="" style="animation-delay:0.0s">&gt; Summarise my notes</i><i class="" style="animation-delay:1.2s">Reading the notes…</i><i class="" style="animation-delay:2.4s">3 key points ready ✓</i></div><span class="art-label">Generative AI</span></div>
-          <div class="course-content"><div class="course-meta"><span>BEGINNER FRIENDLY</span><span>4 WEEKS*</span></div><h3>AI Tools & Prompting</h3><p class="bonus">★ Bonus: 50-prompt starter library</p><p>Use modern AI tools to research, create, plan and work smarter. Learn practical prompting and responsible AI workflows.</p><details class="syllabus"><summary>What you’ll learn <span>＋</span></summary><ol><li>Week 1: how AI tools work and their limits</li><li>Week 2: writing clear prompts</li><li>Week 3: research, writing and planning</li><li>Week 4: your own AI workflow</li></ol><p><b>Tools:</b> ChatGPT-style assistants</p><p><b>Sample project:</b> A personal study or work assistant workflow</p></details>
-            <div class="course-bottom"><strong>From ₹499</strong><button class="text-link enroll-course" data-course="AI Tools & Prompting">View program ↗</button></div></div>
-        </article>
-        <article class="course-card">
-          <div class="course-top"><span class="course-tag tag-muted">FOUNDATION</span><span class="course-number">02</span></div>
-          <div class="course-art"><div class="anim type"><i class="" style="animation-delay:0.0s">for day in range(1, 31):</i><i class="" style="animation-delay:1.2s">&nbsp;&nbsp;practise(day)</i><i class="" style="animation-delay:2.4s">print("Project built!")</i></div><span class="art-label">Python</span></div>
-          <div class="course-content"><div class="course-meta"><span>ZERO TO CONFIDENT</span><span>6 WEEKS*</span></div><h3>Python from Zero</h3><p class="bonus">★ Bonus: 30-day coding challenge</p><p>Build a strong coding foundation with clear explanations, coding exercises and practical mini-projects.</p><details class="syllabus"><summary>What you’ll learn <span>＋</span></summary><ol><li>Weeks 1–2: variables, input and conditions</li><li>Weeks 3–4: loops, functions and lists</li><li>Week 5: files and error handling</li><li>Week 6: mini-project</li></ol><p><b>Tools:</b> Python, VS Code</p><p><b>Sample project:</b> An expense tracker or quiz app</p></details>
-            <div class="course-bottom"><strong>From ₹999</strong><button class="text-link enroll-course" data-course="Python from Zero">View program ↗</button></div></div>
-        </article>
-        <article class="course-card">
-          <div class="course-top"><span class="course-tag tag-muted">BUILD & APPLY</span><span class="course-number">03</span></div>
-          <div class="course-art"><div class="anim bars"><i class="" style="animation-delay:0.0s"></i><i class="" style="animation-delay:0.2s"></i><i class="" style="animation-delay:0.4s"></i><i class="" style="animation-delay:0.6s"></i><i class="" style="animation-delay:0.8s"></i><i class="" style="animation-delay:1.0s"></i><i class="" style="animation-delay:1.2s"></i></div><span class="art-label">Data and insights</span></div>
-          <div class="course-content"><div class="course-meta"><span>FOUNDATION REQUIRED</span><span>6 WEEKS*</span></div><h3>Data Science Essentials</h3><p class="bonus">★ Bonus: Portfolio dashboard review</p><p>Explore data, create visualisations and learn the fundamentals behind data-driven decisions.</p><details class="syllabus"><summary>What you’ll learn <span>＋</span></summary><ol><li>Weeks 1–2: cleaning data with pandas</li><li>Weeks 3–4: charts and basic statistics</li><li>Week 5: asking questions of a dataset</li><li>Week 6: present your findings</li></ol><p><b>Tools:</b> pandas, Matplotlib, Jupyter</p><p><b>Sample project:</b> An analysis report on a public dataset</p></details>
-            <div class="course-bottom"><strong>From ₹1,499</strong><button class="text-link enroll-course" data-course="Data Science Essentials">View program ↗</button></div></div>
-        </article>
-        <article class="course-card">
-          <div class="course-top"><span class="course-tag tag-muted">PRACTICAL</span><span class="course-number">04</span></div>
-          <div class="course-art"><div class="anim flow"><i class="" style="animation-delay:0.0s">Form</i><i class="" style="animation-delay:0.8s">AI</i><i class="" style="animation-delay:1.6s">Email</i></div><span class="art-label">Workflow automation</span></div>
-          <div class="course-content"><div class="course-meta"><span>BEGINNER / INTERMEDIATE</span><span>4 WEEKS*</span></div><h3>AI & Workflow Automation</h3><p class="bonus">★ Bonus: 10 ready-to-adapt workflow templates</p><p>Understand APIs and automation patterns to streamline repetitive tasks and prototype useful workflows.</p><details class="syllabus"><summary>What you’ll learn <span>＋</span></summary><ol><li>Week 1: triggers, steps and data</li><li>Week 2: APIs and JSON</li><li>Week 3: adding AI to a workflow</li><li>Week 4: testing and handling failures</li></ol><p><b>Tools:</b> APIs and a no-code automation tool</p><p><b>Sample project:</b> An enquiry-to-reply workflow</p></details>
-            <div class="course-bottom"><strong>From ₹1,999</strong><button class="text-link enroll-course" data-course="AI & Workflow Automation">View program ↗</button></div></div>
-        </article>
-        <article class="course-card electrical-course">
-          <div class="course-top"><span class="course-tag tag-muted">NEW TRACK</span><span class="course-number">05</span></div>
-          <div class="course-art"><div class="anim"><svg viewBox="0 0 240 80"><path d="M0 40 Q20 0 40 40 T80 40 T120 40 T160 40 T200 40 T240 40"/></svg></div><span class="art-label">Electrical and simulation</span></div>
-          <div class="course-content">
-            <div class="course-meta"><span>FOUNDATION TO PRACTICAL</span><span>8 WEEKS*</span></div>
-            <h3>Electrical & Electronics Simulation</h3><p class="bonus">★ Bonus: Mini-project design review</p>
-            <p>Understand electrical circuits, electronics and power systems through guided simulation exercises and practical design projects.</p>
-            <details class="syllabus"><summary>What you’ll learn <span>＋</span></summary><ol><li>Weeks 1–2: circuit laws and components</li><li>Weeks 3–4: simulation and waveforms</li><li>Weeks 5–6: power electronics basics</li><li>Week 7: PCB layout</li><li>Week 8: mini-project</li></ol><p><b>Tools:</b> LTspice, KiCad (subject to batch)</p><p><b>Sample project:</b> A simulated rectifier with filter</p></details>
-            <div class="course-bottom"><strong>From ₹6,999</strong><button class="text-link enroll-course" data-course="Electrical & Electronics Simulation Package">View program ↗</button></div>
-          </div>
-        </article>
+
+      <div class="hero-side-note">
+        <span>IDEAS</span>
+        <span class="side-line"></span>
+        <span>INNOVATION</span>
+        <span class="side-line"></span>
+        <span>IMPACT</span>
       </div>
-      <p class="fine-print">*Syllabus, tools and sample projects are indicative. Durations are indicative and may change by batch. Course outlines, instructor details and schedules should be confirmed before enrolment.</p>
+
+      <div class="hero-footer">
+        <span>INNOVATION STARTS WITH CURIOSITY.</span>
+        <a href="#about">SCROLL TO EXPLORE ↓</a>
+      </div>
     </section>
 
-    <section class="section section-wrap" id="ai-packages"><p class="label">02 / Code, automation and AI</p>
-      <div class="section-heading"><h2>From first script<br><span class="gradient-text">to working AI agent.</span></h2><p>Four career-focused packages. Follow them in order or join at your level.</p></div>
-      <div class="pricing-grid packs"><article class="price-card pack"><div class="pack-art"><svg viewBox="0 0 200 110" aria-hidden="true"><rect x="35" y="10" width="130" height="90" rx="5"/><path class="flux" d="M48 30H120"/><path class="flux" d="M62 48H150"/><path class="flux" d="M62 66H110"/><path class="flux" d="M48 84H135"/></svg></div><span class="course-tag">Beginner to intermediate · 6 to 8 weeks*</span><h3>Python Programming Pro</h3><p class="bonus">★ Bonus: GitHub portfolio review and mock interview</p>
-<details class="syllabus"><summary>Course modules <span>＋</span></summary><ol><li>Core syntax and data structures</li><li>Functions, modules and OOP</li><li>Files, APIs and error handling</li><li>Git, testing and debugging</li><li>Capstone build</li></ol></details>
-<p class="fit"><b>You’ll build:</b> A tested command-line or web app</p><p class="price">₹4,999 <span>per learner</span></p><button type="button" class="button button-primary full-button" data-course="Python Programming Pro">Enrol enquiry</button></article><article class="price-card pack"><div class="pack-art"><svg viewBox="0 0 200 110" aria-hidden="true"><path class="flux" d="M30 45H170"/><circle class="coil" style="animation-delay:0s" cx="30" cy="45" r="15"/><text x="30" y="74">Trigger</text><circle class="coil" style="animation-delay:0.4s" cx="100" cy="45" r="15"/><text x="100" y="74">Process</text><circle class="coil" style="animation-delay:0.8s" cx="170" cy="45" r="15"/><text x="170" y="74">Action</text></svg></div><span class="course-tag">Intermediate · 6 weeks*</span><h3>Automation Engineer</h3><p class="bonus">★ Bonus: Automate one real task of your own with a mentor</p>
-<details class="syllabus"><summary>Course modules <span>＋</span></summary><ol><li>Process mapping and triggers</li><li>Python scripts for files and email</li><li>APIs, webhooks and JSON</li><li>No-code workflow tools</li><li>Logging, retries and monitoring</li></ol></details>
-<p class="fit"><b>You’ll build:</b> An automated report and notification pipeline</p><p class="price">₹5,999 <span>per learner</span></p><button type="button" class="button button-primary full-button" data-course="Automation Engineer">Enrol enquiry</button></article><article class="price-card pack"><div class="pack-art"><svg viewBox="0 0 200 110" aria-hidden="true"><path class="flux" d="M20 55H75M125 55H180"/><rect class="spin slow" x="78" y="33" width="44" height="44" rx="8"/><text x="30" y="45">Prompt</text><text x="170" y="45">Output</text></svg></div><span class="course-tag">Intermediate, Python needed · 8 weeks*</span><h3>Generative AI Developer</h3><p class="bonus">★ Bonus: Demo day: present your AI app</p>
-<details class="syllabus"><summary>Course modules <span>＋</span></summary><ol><li>How large language models work</li><li>Prompt design and structured output</li><li>Calling model APIs from Python</li><li>Retrieval (RAG) over your documents</li><li>Evaluation, safety and cost</li></ol></details>
-<p class="fit"><b>You’ll build:</b> A document question-answering assistant</p><p class="price">₹9,999 <span>per learner</span></p><button type="button" class="button button-primary full-button" data-course="Generative AI Developer">Enrol enquiry</button></article><article class="price-card pack"><div class="pack-art"><svg viewBox="0 0 200 110" aria-hidden="true"><circle class="flux" cx="100" cy="55" r="38"/><circle class="coil" style="animation-delay:0s" cx="100" cy="18" r="15"/><text x="100" y="47"></text><circle class="coil" style="animation-delay:0.4s" cx="137" cy="70" r="15"/><text x="137" y="99"></text><circle class="coil" style="animation-delay:0.8s" cx="63" cy="70" r="15"/><text x="63" y="99"></text><text x="100" y="59">Agent</text></svg></div><span class="course-tag">Advanced, Python and LLM basics · 8 weeks*</span><h3>Agentic AI Builder</h3><p class="bonus">★ Bonus: Agent hackathon at the end of the batch</p>
-<details class="syllabus"><summary>Course modules <span>＋</span></summary><ol><li>Agent loops and planning</li><li>Tool calling and MCP</li><li>Memory and context management</li><li>Multi-agent patterns</li><li>Guardrails, testing and human approval</li></ol></details>
-<p class="fit"><b>You’ll build:</b> An agent that researches a topic and drafts a report for review</p><p class="price">₹12,999 <span>per learner</span></p><button type="button" class="button button-primary full-button" data-course="Agentic AI Builder">Enrol enquiry</button></article></div>
-      <div class="bundle"><b>All four AI packages: ₹28,999</b> (save ₹4,997 on ₹33,996)</div><p class="fine-print">*Modules and durations are indicative and confirmed before enrolment.</p></section>
-    <section class="section section-wrap electrical-package-section" id="electrical-package">
-      <div class="section-heading">
+    <!-- INTRO STRIP -->
+    <section class="intro-strip">
+      <div class="intro-strip-inner">
+        <span>TECHNOLOGY</span>
+        <i></i>
+        <span>ENGINEERING</span>
+        <i></i>
+        <span>AGRICULTURE</span>
+        <i></i>
+        <span>ENERGY</span>
+        <i></i>
+        <span>EDUCATION</span>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section about-section" id="about">
+      <div class="section-topline">
+        <span>01 / ABOUT DRONSKI</span>
+        <span>WHO WE ARE</span>
+      </div>
+
+      <div class="about-layout">
+        <div class="about-heading">
+          <p class="eyebrow">BEYOND THE ORDINARY</p>
+          <h2>
+            The future isn't<br>
+            something we<br>
+            <span>wait for.</span>
+          </h2>
+        </div>
+
+        <div class="about-description">
+          <div class="accent-rule"></div>
+          <p class="large-copy">
+            It is something we imagine, engineer and build.
+          </p>
+          <p>
+            Dronski is a technology-focused company exploring
+            innovation across intelligent systems, drone technology,
+            agriculture, renewable energy and education.
+          </p>
+          <p>
+            We believe technology becomes meaningful when it
+            addresses real challenges, expands possibilities and
+            makes knowledge more accessible.
+          </p>
+          <a class="underlined-link" href="#domains">
+            Discover what we explore <span>↗</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="about-image">
+        <img src="public/assests/agriculture.jpg"
+          alt="Technology and modern agriculture">
+        <div class="image-caption">
+          <span>01 — TECHNOLOGY IN ACTION</span>
+          <span>BUILDING FOR TOMORROW</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- DOMAINS -->
+    <section class="domains-section" id="domains">
+      <div class="section section-inner">
+        <div class="section-topline">
+          <span>02 / OUR DOMAINS</span>
+          <span>AREAS OF EXPLORATION</span>
+        </div>
+
+        <div class="domains-heading">
+          <div>
+            <p class="eyebrow">WHERE IDEAS TAKE SHAPE</p>
+            <h2>
+              Technology with<br>
+              <span>a purpose.</span>
+            </h2>
+          </div>
+          <p>
+            Exploring interconnected technology domains
+            to help shape more intelligent, efficient
+            and sustainable solutions.
+          </p>
+        </div>
+
+        <div class="domain-grid">
+
+          <article class="domain-card domain-featured">
+            <div class="domain-image">
+              <img src="public/assests/agri-drone.jpg"
+                alt="Drone technology in agriculture">
+              <span class="domain-index">01</span>
+            </div>
+            <div class="domain-info">
+              <span class="domain-category">AERIAL INTELLIGENCE</span>
+              <h3>Drone Technology</h3>
+              <p>
+                Exploring aerial platforms, intelligent sensing
+                and drone applications for emerging industries.
+              </p>
+              <a href="#contact" aria-label="Enquire about drone technology">Explore this domain ↗</a>
+            </div>
+          </article>
+
+          <article class="domain-card">
+            <div class="domain-image">
+              <img src="public/assests/agriculture.jpg"
+                alt="Smart agriculture and farming">
+              <span class="domain-index">02</span>
+            </div>
+            <div class="domain-info">
+              <span class="domain-category">AGRI INNOVATION</span>
+              <h3>Smart Agriculture</h3>
+              <p>
+                Connecting agricultural practices with
+                technology, data and intelligent systems.
+              </p>
+              <a href="#contact" aria-label="Enquire about smart agriculture">Explore this domain ↗</a>
+            </div>
+          </article>
+
+          <article class="domain-card">
+            <div class="domain-image">
+              <img src="public/assests/mppt-solar.jpg"
+                alt="Solar energy and MPPT technology">
+              <span class="domain-index">03</span>
+            </div>
+            <div class="domain-info">
+              <span class="domain-category">ENERGY SYSTEMS</span>
+              <h3>Solar & MPPT</h3>
+              <p>
+                Exploring solar energy, power electronics
+                and efficient energy management.
+              </p>
+              <a href="#contact" aria-label="Enquire about solar and MPPT">Explore this domain ↗</a>
+            </div>
+          </article>
+
+          <article class="domain-card domain-text-card">
+            <div class="text-card-symbol">AI<span>.</span></div>
+            <div class="domain-info">
+              <span class="domain-category">EMERGING TECHNOLOGY</span>
+              <h3>AI & Intelligent Systems</h3>
+              <p>
+                Exploring artificial intelligence, automation
+                and intelligent approaches to problem-solving.
+              </p>
+              <a href="#contact" aria-label="Enquire about AI and intelligent systems">Explore this domain ↗</a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- VISION -->
+    <section class="vision-section">
+      <div class="vision-background"></div>
+      <div class="vision-content">
+        <p class="eyebrow">OUR PERSPECTIVE</p>
+        <h2>
+          Innovation is not<br>
+          just about what's next.<br>
+          It's about <span>what matters.</span>
+        </h2>
+        <p>
+          We are interested in ideas that connect technology
+          with people, industries and the world around us.
+        </p>
+      </div>
+      <div class="vision-mark">D.</div>
+    </section>
+
+    <!-- APPROACH -->
+    <section class="section approach-section" id="approach">
+      <div class="section-topline">
+        <span>03 / HOW WE THINK</span>
+        <span>OUR APPROACH</span>
+      </div>
+
+      <div class="approach-heading">
+        <p class="eyebrow">FROM CURIOSITY TO CREATION</p>
+        <h2>
+          A journey from<br>
+          <span>idea to possibility.</span>
+        </h2>
+        <p>
+          Meaningful innovation begins with a question.
+          Our approach is guided by exploration, engineering
+          and continuous learning.
+        </p>
+      </div>
+
+      <div class="process-grid">
+        <article class="process-card">
+          <span class="process-number">01</span>
+          <div class="process-icon">◎</div>
+          <h3>Discover</h3>
+          <p>
+            Understand challenges, explore opportunities
+            and ask better questions.
+          </p>
+        </article>
+
+        <article class="process-card">
+          <span class="process-number">02</span>
+          <div class="process-icon">◇</div>
+          <h3>Design</h3>
+          <p>
+            Shape ideas into concepts with a focus
+            on usability and purpose.
+          </p>
+        </article>
+
+        <article class="process-card">
+          <span class="process-number">03</span>
+          <div class="process-icon">⌘</div>
+          <h3>Develop</h3>
+          <p>
+            Explore engineering, experimentation
+            and practical implementation.
+          </p>
+        </article>
+
+        <article class="process-card">
+          <span class="process-number">04</span>
+          <div class="process-icon">↗</div>
+          <h3>Evolve</h3>
+          <p>
+            Learn from outcomes, refine ideas
+            and keep moving forward.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ACADEMY -->
+    <section class="academy-section">
+      <div class="academy-glow"></div>
+
+      <div class="academy-content">
+        <div class="academy-top">
+          <span>04 / LEARN. CREATE. INNOVATE.</span>
+          <span>THE LEARNING INITIATIVE</span>
+        </div>
+
+        <div class="academy-main">
+          <div class="academy-logo-mark">
+            <span>D</span><span>A</span><i>.</i>
+          </div>
+
+          <div class="academy-text">
+            <p class="eyebrow">INTRODUCING</p>
+            <h2>Dronski<br><span>Academy.</span></h2>
+            <p>
+              A space for curious minds to explore technology,
+              develop practical skills and discover new possibilities.
+            </p>
+            <a href="academy/" class="button button-green">
+              Enter Dronski Academy <span>↗</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="academy-bottom">
+          <span>LEARN WITH PURPOSE.</span>
+          <span>BUILD WITH CONFIDENCE.</span>
+          <span>GROW WITH TECHNOLOGY.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ECOSYSTEM -->
+    <section class="section ecosystem-section">
+      <div class="section-topline">
+        <span>05 / THE BIGGER PICTURE</span>
+        <span>COLLABORATION & ECOSYSTEM</span>
+      </div>
+
+      <div class="ecosystem-layout">
+        <div class="ecosystem-image">
+          <img src="public/assests/stpi_fasal.jpg"
+            alt="Dronski technology ecosystem">
+        </div>
+
+        <div class="ecosystem-copy">
+          <p class="eyebrow">CONNECTED BY INNOVATION</p>
+          <h2>
+            Better ideas<br>
+            grow through<br>
+            <span>collaboration.</span>
+          </h2>
+          <p>
+            Innovation is strengthened by shared knowledge,
+            experimentation and meaningful connections.
+            We value the wider ecosystem that helps ideas
+            move from possibility to practical outcomes.
+          </p>
+          <a href="#contact" class="underlined-link">
+            Connect with Dronski <span>↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- INSIGHTS -->
+    <section class="insights-section" id="insights">
+      <div class="section section-inner">
+        <div class="section-topline">
+          <span>06 / EXPLORE & LEARN</span>
+          <span>IDEAS WORTH EXPLORING</span>
+        </div>
+
+        <div class="insights-heading">
+          <div>
+            <p class="eyebrow">STAY CURIOUS</p>
+            <h2>
+              The world is changing.<br>
+              <span>Keep exploring.</span>
+            </h2>
+          </div>
+          <p>
+            Discover the technology themes and questions
+            shaping the future of industries and innovation.
+          </p>
+        </div>
+
+        <div class="insights-grid">
+          <a class="insight-card" href="#domains">
+            <span class="insight-tag">DRONE TECHNOLOGY</span>
+            <div class="insight-art art-drone">D<span>↗</span></div>
+            <h3>How aerial technology is opening new possibilities</h3>
+            <span class="insight-link">Explore the domain ↗</span>
+          </a>
+
+          <a class="insight-card" href="#domains">
+            <span class="insight-tag">SMART AGRICULTURE</span>
+            <div class="insight-art art-agri">AG<span>+</span></div>
+            <h3>Where agriculture meets intelligent technology</h3>
+            <span class="insight-link">Explore the domain ↗</span>
+          </a>
+
+          <a class="insight-card" href="#domains">
+            <span class="insight-tag">RENEWABLE ENERGY</span>
+            <div class="insight-art art-energy">E<span>↗</span></div>
+            <h3>Understanding the possibilities of smarter energy</h3>
+            <span class="insight-link">Explore the domain ↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section faq-section">
+      <div class="section-topline">
+        <span>07 / FAQ</span>
+        <span>GOOD QUESTIONS</span>
+      </div>
+
+      <div class="faq-layout">
         <div>
-          
-          <p class="label">03 / Electrical and simulation</p><h2>Understand circuits.<br><span class="gradient-text">Simulate. Design. Build.</span></h2>
+          <p class="eyebrow">A LITTLE MORE ABOUT US</p>
+          <h2>
+            Questions?<br>
+            <span>Start here.</span>
+          </h2>
+          <p class="faq-intro">
+            A few helpful details about Dronski and
+            the areas we explore.
+          </p>
         </div>
-        <p>A structured learning package that brings electrical fundamentals and electronics simulation together. Learn the concepts, test your designs virtually and apply them through guided mini-projects.</p>
-      </div>
-      <h3 class="pack-title">Motor design packages: start anywhere or follow all three in order</h3>
-      <div class="pricing-grid packs"><article class="price-card pack"><div class="pack-art"><svg viewBox="0 0 200 110" aria-hidden="true"><rect x="88" y="30" width="24" height="50"/><ellipse class="flux" cx="100" cy="55" rx="30" ry="16"/><ellipse class="flux" cx="100" cy="55" rx="55" ry="30"/><ellipse class="flux" cx="100" cy="55" rx="85" ry="47"/></svg></div><span class="course-tag">Beginner</span><h3>Maxwell FEA Foundations</h3><p class="bonus">★ Bonus: Ready-made practice model files</p><p>Learn electromagnetic simulation from your first geometry to reading field results.</p>
-<details class="syllabus" open><summary>Course modules <span>＋</span></summary><ol><li>Interface, units and project setup</li><li>Geometry and material assignment</li><li>Excitations, boundaries and meshing</li><li>Magnetostatic and transient solvers</li><li>Field plots, force and inductance</li></ol></details>
-<p class="fit"><b>You’ll build:</b> Permanent magnet, coil and transformer models</p><p class="price">₹4,999 <span>per learner</span></p><button type="button" class="button button-primary full-button" data-course="Maxwell FEA Foundations">Enrol enquiry</button></article><article class="price-card pack"><div class="pack-art"><svg viewBox="0 0 200 110" aria-hidden="true"><circle cx="100" cy="55" r="50"/><rect class="coil" style="animation-delay:0.0s" x="94" y="7" width="12" height="17" transform="rotate(0 100 55)"/><rect class="coil" style="animation-delay:0.4s" x="94" y="7" width="12" height="17" transform="rotate(60 100 55)"/><rect class="coil" style="animation-delay:0.8s" x="94" y="7" width="12" height="17" transform="rotate(120 100 55)"/><rect class="coil" style="animation-delay:0.0s" x="94" y="7" width="12" height="17" transform="rotate(180 100 55)"/><rect class="coil" style="animation-delay:0.4s" x="94" y="7" width="12" height="17" transform="rotate(240 100 55)"/><rect class="coil" style="animation-delay:0.8s" x="94" y="7" width="12" height="17" transform="rotate(300 100 55)"/><g class="spin slow"><circle cx="100" cy="55" r="27"/><path d="M100 28V82M73 55H127"/></g></svg></div><span class="course-tag">Beginner to intermediate</span><h3>Rapid Motor Design: RMxprt</h3><p class="bonus">★ Bonus: Motor sizing worksheet</p><p>Size and compare motor designs quickly before running detailed FEA.</p>
-<details class="syllabus"><summary>Course modules <span>＋</span></summary><ol><li>Motor types and key ratings</li><li>Stator, rotor, slot and winding data</li><li>Performance curves and efficiency</li><li>Comparing design changes</li><li>Exporting a model to Maxwell 2D</li></ol></details>
-<p class="fit"><b>You’ll build:</b> A sized motor with a short design report</p><p class="price">₹5,999 <span>per learner</span></p><button type="button" class="button button-primary full-button" data-course="Rapid Motor Design: RMxprt">Enrol enquiry</button></article><article class="price-card pack"><div class="pack-art"><svg viewBox="0 0 200 110" aria-hidden="true"><circle cx="100" cy="55" r="50"/><rect class="coil" style="animation-delay:0.0s" x="94" y="7" width="12" height="17" transform="rotate(0 100 55)"/><rect class="coil" style="animation-delay:0.4s" x="94" y="7" width="12" height="17" transform="rotate(60 100 55)"/><rect class="coil" style="animation-delay:0.8s" x="94" y="7" width="12" height="17" transform="rotate(120 100 55)"/><rect class="coil" style="animation-delay:0.0s" x="94" y="7" width="12" height="17" transform="rotate(180 100 55)"/><rect class="coil" style="animation-delay:0.4s" x="94" y="7" width="12" height="17" transform="rotate(240 100 55)"/><rect class="coil" style="animation-delay:0.8s" x="94" y="7" width="12" height="17" transform="rotate(300 100 55)"/><g class="spin"><circle cx="100" cy="55" r="27"/><path d="M100 28V82M73 55H127"/></g></svg></div><span class="course-tag">Intermediate</span><h3>BLDC Motor Design and FEA</h3><p class="bonus">★ Bonus: One-to-one review of your final motor design</p><p>Take a brushless DC motor from specification to a verified FEA model.</p>
-<details class="syllabus"><summary>Course modules <span>＋</span></summary><ol><li>Specification and initial sizing</li><li>Slot, pole and winding selection</li><li>2D model and transient analysis</li><li>Back EMF, torque and cogging torque</li><li>Losses, efficiency and design refinement</li></ol></details>
-<p class="fit"><b>You’ll build:</b> A complete BLDC design for a drone or fan application</p><p class="price">₹9,999 <span>per learner</span></p><button type="button" class="button button-primary full-button" data-course="BLDC Motor Design and FEA">Enrol enquiry</button></article></div>
-      <div class="bundle"><b>All three motor packages: ₹17,999</b> (save ₹2,998 on ₹20,997)</div><p class="fine-print pack-note">Module lists are indicative. Independent training, not affiliated with or endorsed by Ansys. Ask us about software access before enrolling.</p>
-      <div class="scope">
-        <div class="scope-head"><b>Live signal lab</b><span id="readout" aria-live="polite"></span></div>
-        <canvas id="wave" role="img" aria-label="Animated oscilloscope waveform"></canvas>
-        <div class="scope-controls">
-          <button type="button" data-wave="sine" aria-pressed="true">Sine</button><button type="button" data-wave="square" aria-pressed="false">Square</button><button type="button" data-wave="rectified" aria-pressed="false">Rectified</button>
-          <label>Frequency <input type="range" id="freq" min="1" max="8" value="3"></label>
-        </div>
-      </div>
-      <div class="electrical-package-panel">
-        <div class="electrical-package-intro">
-          <span class="course-tag">COMPLETE LEARNING PACKAGE</span>
-          <h3>Electrical & Electronics Simulation Track</h3>
-          <p>From circuit basics to simulation-led design practice — built for students, beginners and learners who want to connect theory with engineering applications.</p>
-          <div class="package-meta"><span>8 WEEKS*</span><span>GUIDED PRACTICE</span><span>PROJECT-BASED</span></div>
-          <a class="button button-primary" href="#register" data-course="Electrical & Electronics Simulation Package">Enquire: ₹6,999 <span>↗</span></a>
-        </div>
-        <div class="electrical-module-list">
-          <div class="electrical-module"><span>01</span><div><h4>Electrical foundations</h4><p>Voltage, current, resistance, power, circuit laws, series and parallel networks, and basic electrical measurements.</p></div></div>
-          <div class="electrical-module"><span>02</span><div><h4>Electronic circuits</h4><p>Diodes, transistors, rectifiers, filters, operational amplifier fundamentals and digital logic basics.</p></div></div>
-          <div class="electrical-module"><span>03</span><div><h4>Circuit simulation</h4><p>Build and test schematic circuits, run DC and transient analysis, observe waveforms and compare simulated results with theory.</p></div></div>
-          <div class="electrical-module"><span>04</span><div><h4>Power electronics and systems</h4><p>Explore converters, switching concepts, motor-control fundamentals and introductory power-system studies through suitable simulation exercises.</p></div></div>
-          <div class="electrical-module"><span>05</span><div><h4>PCB and design workflow</h4><p>Learn schematic-to-layout concepts, component selection, design checks and the fundamentals of preparing a PCB for fabrication.</p></div></div>
-          <div class="electrical-module"><span>06</span><div><h4>Guided mini-projects</h4><p>Apply the learning in selected circuit, electronics or power-electronics projects, document the process and present your results.</p></div></div>
-        </div>
-      </div>
-      <div class="electrical-tools-note">
-        <strong>Simulation and design exposure</strong>
-        <p>Depending on the batch and available lab setup, practical demonstrations may introduce tools such as LTspice, Proteus, MATLAB/Simulink and KiCad. Final software access, versions and project scope will be confirmed before enrolment.</p>
-      </div>
-      <p class="fine-print">*The 8-week structure is an indicative proposed package. Exact module depth, software access, mentor sessions, project deliverables, batch dates and fee should be confirmed with the Dronski team. This is a learning program, not a professional engineering licence or guaranteed certification.</p>
-    </section>
 
-    <section class="why-section" id="why"><div class="section-wrap">
-      <div class="section-heading"><div><p class="label">04 / Why Dronski</p><h2>More than videos.<br><span class="gradient-text">A learning system.</span></h2></div><p>We combine structured lessons with human guidance and practical work, so learners can turn knowledge into skills they can demonstrate.</p></div>
-      <div class="feature-grid">
-        <div class="feature-card"><span class="feature-icon">⌘</span><span class="feature-index">01</span><h3>Learn by building</h3><p>Apply each concept through exercises and guided projects instead of only watching lessons.</p></div>
-        <div class="feature-card"><span class="feature-icon">◎</span><span class="feature-index">02</span><h3>Guided doubt support</h3><p>Get help when you are stuck through scheduled mentor sessions and a supportive learning community.</p></div>
-        <div class="feature-card"><span class="feature-icon">↗</span><span class="feature-index">03</span><h3>Portfolio-ready work</h3><p>Organise your best work into a portfolio that helps you explain and demonstrate your skills.</p></div>
-        <div class="feature-card"><span class="feature-icon">✳</span><span class="feature-index">04</span><h3>AI-assisted learning</h3><p>Use an AI study companion for explanations, practice ideas and learning guidance — with human review.</p></div>
-      </div>
-    </div></section>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>What is Dronski?</summary>
+            <p>
+              Dronski is a technology-focused company exploring
+              innovation in drone technology, smart agriculture,
+              renewable energy and emerging technologies.
+            </p>
+          </details>
 
-    <section class="section section-wrap" id="method">
-      <div class="section-heading"><div><p class="label">05 / How it works</p><h2>From curious to<br><span class="gradient-text">capable.</span></h2></div><p>A simple, supportive path that helps you make progress and demonstrate what you have learned.</p></div>
-      <div class="journey">
-        <div class="journey-step"><span class="step-no">01</span><div class="step-dot"></div><div><h3>Choose your path</h3><p>Pick a program that matches your current level and goal.</p></div></div>
-        <div class="journey-step"><span class="step-no">02</span><div class="step-dot"></div><div><h3>Learn the foundations</h3><p>Build understanding through guided lessons and bite-sized practice.</p></div></div>
-        <div class="journey-step"><span class="step-no">03</span><div class="step-dot"></div><div><h3>Build real projects</h3><p>Apply your skills, get feedback and improve your work.</p></div></div>
-        <div class="journey-step"><span class="step-no">04</span><div class="step-dot"></div><div><h3>Show your progress</h3><p>Present your work and add your strongest projects to a portfolio.</p></div></div>
+          <details class="faq-item">
+            <summary>What is Dronski Academy?</summary>
+            <p>
+              Dronski Academy is our learning initiative.
+              Visit the Academy website to explore its current
+              learning content and opportunities.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Which technology areas does Dronski explore?</summary>
+            <p>
+              Our areas of interest include drone technology,
+              smart agriculture, solar and MPPT systems,
+              artificial intelligence and intelligent systems.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>How can I connect or collaborate with Dronski?</summary>
+            <p>
+              You can contact us by email for enquiries,
+              collaboration discussions and other opportunities.
+            </p>
+          </details>
+        </div>
       </div>
     </section>
 
-    <section class="pricing-section" id="pricing">
-      <div class="section-wrap">
-        <div class="section-heading pricing-heading">
-          <div>
-            
-            <p class="label">06 / Pricing</p><h2>Choose your learning<br><span class="gradient-text">pathway.</span></h2>
-          </div>
-          <p>Start with a focused module, build practical experience, or explore a specialised engineering track. We’ll help you confirm the right batch and learning plan before you enrol.</p>
-        </div>
-
-        <div class="pricing-intro-line">
-          <span class="pricing-live-dot"></span>
-          <span>Flexible learning pathways</span>
-          <span class="pricing-intro-divider"></span>
-          <span>Practical, guided learning</span>
-          <span class="pricing-intro-divider"></span>
-          <span>Enquiry before payment</span>
-        </div>
-
-        <div class="pricing-grid">
-          <article class="price-card pricing-starter">
-            <div class="pricing-card-top">
-              <span class="plan-label">01 / STARTER</span>
-              <span class="pricing-card-icon" aria-hidden="true">↗</span>
-            </div>
-            <h3>Explore</h3>
-            <p class="plan-desc">A focused starting point for learners who want to build confidence in one selected topic.</p><div class="fit"><b>Best for:</b> Trying one topic first</div><div class="meter" aria-label="Depth 1 of 3"><i class="on" style="animation-delay:0.0s"></i><i class="" style="animation-delay:0.3s"></i><i class="" style="animation-delay:0.6s"></i></div>
-            <div class="pricing-price-wrap">
-              <span class="pricing-price-caption">STARTING FROM</span>
-              <div class="price">₹499<span> onwards</span></div>
-            </div>
-            <div class="pricing-includes-label">PACKAGE HIGHLIGHTS</div>
-            <ul>
-              <li>Selected beginner module</li>
-              <li>Practice resources</li>
-              <li>Community access during course</li>
-              <li>Completion assessment</li>
-            </ul>
-            <a href="#register" class="button button-ghost full-button" data-plan="Explore">Explore starter <span>↗</span></a>
-            <p class="pricing-card-footnote">A simple way to begin.</p>
-          </article>
-
-          <article class="price-card price-featured pricing-build">
-            <div class="popular-ribbon"><span>✦</span> RECOMMENDED PATH</div>
-            <div class="pricing-card-top">
-              <span class="plan-label">02 / PROJECT TRACK</span>
-              <span class="pricing-card-icon" aria-hidden="true">⌘</span>
-            </div>
-            <h3>Build</h3>
-            <p class="plan-desc">For learners ready to move beyond the basics with structured practice and project guidance.</p><div class="fit"><b>Best for:</b> Building a portfolio project</div><div class="meter" aria-label="Depth 2 of 3"><i class="on" style="animation-delay:0.0s"></i><i class="on" style="animation-delay:0.3s"></i><i class="" style="animation-delay:0.6s"></i></div>
-            <div class="pricing-price-wrap">
-              <span class="pricing-price-caption">INDICATIVE PACKAGE PRICE</span>
-              <div class="price">₹2,999<span> package</span></div>
-            </div>
-            <div class="pricing-includes-label">PACKAGE HIGHLIGHTS</div>
-            <ul>
-              <li>Structured live learning batch</li>
-              <li>Guided practical projects</li>
-              <li>Scheduled doubt support</li>
-              <li>Portfolio guidance</li>
-              <li>Course completion assessment</li>
-            </ul>
-            <a href="#register" class="button button-primary full-button" data-plan="Build">Choose project track <span>↗</span></a>
-            <p class="pricing-card-footnote">A guided route from learning to doing.</p>
-          </article>
-
-          <article class="price-card pricing-engineering">
-            <div class="pricing-card-top">
-              <span class="plan-label">03 / ENGINEERING TRACK</span>
-              <span class="pricing-card-icon" aria-hidden="true">⌁</span>
-            </div>
-            <span class="pricing-new-label">SPECIALISED LEARNING</span>
-            <h3>Electrical + Simulation</h3>
-            <p class="plan-desc">A dedicated pathway connecting electrical fundamentals, electronics and simulation-led design practice.</p><div class="fit"><b>Best for:</b> Engineering students and beginners</div><div class="meter" aria-label="Depth 3 of 3"><i class="on" style="animation-delay:0.0s"></i><i class="on" style="animation-delay:0.3s"></i><i class="on" style="animation-delay:0.6s"></i></div>
-            <div class="pricing-price-wrap">
-              <span class="pricing-price-caption">PERSONALISED FEE</span>
-              <div class="price pricing-custom-price">Enquire<span> for fee</span></div>
-            </div>
-            <div class="pricing-includes-label">PACKAGE HIGHLIGHTS</div>
-            <ul>
-              <li>Electrical and electronics foundations</li>
-              <li>Circuit simulation and waveform analysis</li>
-              <li>Power electronics fundamentals</li>
-              <li>PCB design workflow</li>
-              <li>Guided mini-projects</li>
-            </ul>
-            <a href="#register" class="button button-ghost full-button" data-plan="Electrical & Electronics Simulation Package">Explore engineering track <span>↗</span></a>
-            <p class="pricing-card-footnote">Proposed 8-week learning structure. Batch details to be confirmed.</p>
-          </article>
-
-          <article class="price-card pricing-custom">
-            <div class="pricing-card-top">
-              <span class="plan-label">04 / INSTITUTIONAL</span>
-              <span class="pricing-card-icon" aria-hidden="true">＋</span>
-            </div>
-            <h3>Team / Campus</h3>
-            <p class="plan-desc">Custom workshops and cohort-based learning for colleges, teams and organisations.</p><div class="fit"><b>Best for:</b> Colleges and teams</div><div class="meter custom"><i class="on"></i></div>
-            <div class="pricing-price-wrap">
-              <span class="pricing-price-caption">BUILT AROUND YOUR NEEDS</span>
-              <div class="price pricing-custom-price">Let's talk<span> scope</span></div>
-            </div>
-            <div class="pricing-includes-label">PACKAGE HIGHLIGHTS</div>
-            <ul>
-              <li>Custom learning outcomes</li>
-              <li>Workshop or cohort format</li>
-              <li>Project-based sessions</li>
-              <li>Custom schedule and scope</li>
-            </ul>
-            <a href="#contact" class="button button-ghost full-button">Discuss a programme <span>↗</span></a>
-            <p class="pricing-card-footnote">Designed around your group and goals.</p>
-          </article>
-        </div>
-
-        <div class="pricing-assurance">
-          <div class="pricing-assurance-mark">✓</div>
-          <div>
-            <strong>Know exactly what you’re enrolling in.</strong>
-            <p>Before payment, our team will confirm the course outline, batch schedule, inclusions, total fee, applicable taxes and refund terms.</p>
-          </div>
-          <a href="#register">Talk to our team <span>↗</span></a>
-        </div>
-
-        <p class="fine-print pricing-disclaimer">Prices are indicative. Final fees, taxes, batch dates and refund terms are confirmed before payment. </p>
+    <!-- CONTACT CTA -->
+    <section class="contact-section" id="contact">
+      <div class="contact-inner">
+        <p class="eyebrow">HAVE SOMETHING IN MIND?</p>
+        <h2>
+          Let's make<br>
+          <span>ideas happen.</span>
+        </h2>
+        <p>
+          Whether you have a question, an idea or a potential
+          collaboration, we'd be glad to hear from you.
+        </p>
+        <a href="mailto:dronskipvtltd@gmail.com"
+          class="button button-green">
+          Start a Conversation <span>↗</span>
+        </a>
       </div>
     </section>
 
-    <section class="assistant-section"><div class="section-wrap assistant-wrap">
-      <div><h2>Meet your <span class="gradient-text">AI learning</span><br>assistant.</h2><p>Not sure where to begin? Ask for a learning path, project ideas or a simple explanation. This demo assistant provides general guidance; it is not a substitute for a mentor.</p><button class="button button-primary" id="openAssistant">Try the assistant ↗</button></div>
-      <div class="assistant-preview"><div class="assistant-window"><div class="assistant-window-top"><span class="assistant-dot"></span><span>DRONSKI / STUDY COMPANION</span><span class="online-label">DEMO</span></div><div class="chat-bubble bot-bubble">Hi! 👋 I'm your Dronski study companion. What would you like to learn today?</div><div class="chat-bubble user-bubble">I am new to Python. Where should I start?</div><div class="chat-bubble bot-bubble">Start with variables, data types and simple input/output. Then practise conditions, loops and functions. Build a small project after each topic.</div><div class="fake-input">Ask a learning question… <span>↗</span></div></div></div>
-    </div></section>
-
-    <section class="section section-wrap faq-section" id="faq"><div class="section-heading"><div><p class="label">07 / FAQ</p><h2>Questions, <span class="gradient-text">answered.</span></h2></div><p>Need something else? Send us an enquiry and we'll help clarify.</p></div>
-      <div class="faq-list">
-        <details><summary>Do I need prior coding experience? <span>＋</span></summary><p>No. Some programs are designed for beginners. Check the entry level listed for each course before enrolling.</p></details>
-        <details><summary>Are the courses live or recorded? <span>＋</span></summary><p>Delivery can vary by program and batch. Contact us for the current schedule and whether recordings or live sessions are included.</p></details>
-        <details><summary>Will I get a job after completing a course? <span>＋</span></summary><p>We do not guarantee jobs, internships or salaries. We focus on practical skills, projects and portfolio guidance that can support your career preparation.</p></details>
-        <details><summary>How do I enrol or pay? <span>＋</span></summary><p>Submit the enquiry form first. Our team should confirm the course, batch, total fee and refund policy and then share an official payment link.</p></details>
-        <details><summary>Can my college or company arrange a workshop? <span>＋</span></summary><p>Yes. Use the enquiry form and select Custom / Team Training to discuss a tailored workshop or cohort.</p></details>
-        <details><summary>What is included in the Electrical & Electronics Simulation package? <span>＋</span></summary><p>The proposed track covers electrical foundations, electronic circuits, circuit simulation, introductory power-electronics topics, PCB design workflow and guided mini-projects. The exact software, project scope and batch inclusions will be confirmed by our team.</p></details>
-      </div>
-    </section>
-    <section class="register" id="register"><div class="section-wrap register-wrap">
-      <div><h2>Send an enquiry</h2><p>Tell us what you want to learn. We’ll confirm the batch, fee and refund terms before any payment.</p></div>
-      <form id="enquiryForm">
-        <label>Name<input name="name" required autocomplete="name"></label>
-        <label>Phone<input name="phone" type="tel" required autocomplete="tel"></label>
-        <label>Email<input name="email" type="email" required autocomplete="email"></label>
-        <label>Program<select name="program" id="program"><option>Python Programming Pro</option><option>Automation Engineer</option><option>Generative AI Developer</option><option>Agentic AI Builder</option><option>Maxwell FEA Foundations</option><option>Rapid Motor Design: RMxprt</option><option>BLDC Motor Design and FEA</option><option>AI Tools &amp; Prompting</option><option>Python from Zero</option><option>Data Science Essentials</option><option>AI &amp; Workflow Automation</option><option>Electrical &amp; Electronics Simulation Package</option><option>Explore</option><option>Build</option><option>Custom / Team Training</option></select></label>
-        <label class="wide">Message<textarea name="message" rows="3"></textarea></label>
-        <button class="button button-primary wide">Open email to send</button>
-        <p class="wide" id="formNote" role="status">This opens your email app. Or write to dronskipvtltd@gmail.com.</p>
-      </form>
-    </div></section>
   </main>
 
-  <footer class="footer" id="contact"><div class="section-wrap">
-    <div class="footer-main"><div><a class="brand footer-brand" href="#home"><img src="https://dronski.in/public/assests/logo.png" alt="Dronski"><span class="brand-copy"><small>ACADEMY</small></span></a><p>Learn. Build. Innovate.<br>Practical technology education for a changing world.</p></div><div class="footer-links"><div><b>Explore</b><a href="#programs">Programs</a><a href="#electrical-package">Electrical + Simulation</a><a href="#why">Why Dronski</a><a href="#pricing">Pricing</a></div><div><b>Get in touch</b><a href="#register">Student enquiry</a><a href="mailto:dronskipvtltd@gmail.com">dronskipvtltd@gmail.com</a><a href="https://dronski.in" target="_blank" rel="noopener">Dronski.in ↗</a></div></div></div>
-    <div class="footer-bottom"><span>© <span id="year"></span> Dronski Academy. All rights reserved.</span><span>Built for curious minds.</span><a href="privacy.html">Privacy notice</a></div>
-  </div></footer>
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <a href="#home">
+          <img src="public/assests/logo.png" alt="Dronski">
+        </a>
+        <p>Engineering a smarter tomorrow.</p>
+      </div>
 
-  <div class="assistant-modal" id="assistantModal" aria-hidden="true"><div class="assistant-dialog"><div class="dialog-head"><div><span class="assistant-dot"></span><b>Dronski AI Study Companion</b><small>Learning guidance demo</small></div><button id="closeAssistant" aria-label="Close assistant">×</button></div><div class="chat-messages" id="chatMessages"><div class="chat-message bot">Hello! Tell me your current level and what you want to learn. I can suggest a starting path.</div></div><div class="suggestions"><button data-prompt="I am a complete beginner. Give me a 30-day Python learning plan.">Python beginner plan</button><button data-prompt="Suggest three beginner-friendly AI projects.">AI project ideas</button><button data-prompt="Give me a beginner roadmap for electrical and electronics simulation.">Electrical simulation roadmap</button><button data-prompt="What should I learn before starting data science?">Data science roadmap</button></div><form id="assistantForm" class="chat-entry"><input id="assistantInput" placeholder="Ask a learning question…" autocomplete="off" required><button aria-label="Send message">↗</button></form><p class="assistant-disclaimer">Demo responses are generated locally. Connect a secure AI API backend for live AI answers.</p></div></div>
-  <div class="toast" id="toast" role="status"></div>
+      <div class="footer-column">
+        <span>EXPLORE</span>
+        <a href="#about">About Dronski</a>
+        <a href="#domains">Our Domains</a>
+        <a href="#approach">Our Approach</a>
+        <a href="#insights">Explore & Learn</a>
+      </div>
+
+      <div class="footer-column">
+        <span>DISCOVER</span>
+        <a href="academy/">Dronski Academy</a>
+        <a href="#contact">Collaborate</a>
+        <a href="https://forms.gle/ePt4nNjs1zDWAzh87"
+          target="_blank" rel="noopener noreferrer">Opportunities</a>
+      </div>
+
+      <div class="footer-column">
+        <span>GET IN TOUCH</span>
+        <a href="mailto:dronskipvtltd@gmail.com">
+          dronskipvtltd@gmail.com
+        </a>
+        <a href="#top">Back to top ↑</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© <span id="currentYear"></span> DRONSKI. ALL RIGHTS RESERVED.</span>
+      <span>BUILT AROUND IDEAS. DRIVEN BY INNOVATION.</span>
+    </div>
+  </footer>
+
   <script>
-const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
-$('#year').textContent=new Date().getFullYear();
+    // Mobile navigation
+    const menuButton = document.getElementById("menuButton");
+    const navigation = document.getElementById("navigation");
 
-const nav=$('#mainNav'), toggle=$('#menuToggle');
-toggle.onclick=()=>toggle.setAttribute('aria-expanded',nav.classList.toggle('open'));
-nav.onclick=e=>{if(e.target.closest('a')){nav.classList.remove('open');toggle.setAttribute('aria-expanded',false)}};
+    menuButton.addEventListener("click", () => {
+      const opened = navigation.classList.toggle("is-open");
+      menuButton.setAttribute("aria-expanded", String(opened));
+      menuButton.classList.toggle("is-active", opened);
+    });
 
-// Live oscilloscope
-const cv=$('#wave'), ctx=cv.getContext('2d'), freq=$('#freq');
-const video=$('.hero-video');
-const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let type='sine', t=0;
-if(still)video.pause();
-function draw(){
-  const w=cv.width=cv.clientWidth, h=cv.height=cv.clientHeight;
-  ctx.strokeStyle='#16291c';
-  for(let x=0;x<=w;x+=w/10){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke()}
-  for(let y=0;y<=h;y+=h/6){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke()}
-  ctx.strokeStyle='#b4f477';ctx.lineWidth=3;ctx.beginPath();
-  for(let x=0;x<=w;x++){
-    let v=Math.sin(x/w*freq.value*2*Math.PI-t);
-    if(type==='square')v=Math.sign(v);
-    if(type==='rectified')v=Math.abs(v);
-    x?ctx.lineTo(x,h/2-v*h*.36):ctx.moveTo(x,h/2-v*h*.36);
-  }
-  ctx.stroke();
-  $('#readout').textContent=`${type} wave, ${freq.value} cycles on screen`;
-}
-(function loop(){draw();if(!still){t+=.04;requestAnimationFrame(loop)}})();
-freq.oninput=draw; addEventListener('resize',draw);
-$$('[data-wave]').forEach(b=>b.onclick=()=>{type=b.dataset.wave;$$('[data-wave]').forEach(o=>o.setAttribute('aria-pressed',o===b));draw()});
+    navigation.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        navigation.classList.remove("is-open");
+        menuButton.classList.remove("is-active");
+        menuButton.setAttribute("aria-expanded", "false");
+      });
+    });
 
-// Preselect program from any button
-$$('[data-course],[data-plan]').forEach(el=>el.addEventListener('click',()=>{
-  $('#program').value=el.dataset.course||el.dataset.plan;
-  $('#register').scrollIntoView();
-}));
+    // Current year
+    document.getElementById("currentYear").textContent =
+      new Date().getFullYear();
 
-$('#enquiryForm').onsubmit=e=>{
-  e.preventDefault();
-  const d=new FormData(e.target);
-  const body=[...d].map(([k,v])=>`${k}: ${v}`).join('\n');
-  location.href=`mailto:dronskipvtltd@gmail.com?subject=${encodeURIComponent('Academy enquiry: '+d.get('program'))}&body=${encodeURIComponent(body)}`;
-  $('#formNote').textContent='Press send in your email app to finish. If nothing opened, write to dronskipvtltd@gmail.com.';
-};
+    // Reveal elements only when browser supports IntersectionObserver.
+    // If it is unsupported, all content remains visible.
+    if ("IntersectionObserver" in window) {
+      document.documentElement.classList.add("has-observer");
 
-// Demo study assistant
-const modal=$('#assistantModal'), box=$('#chatMessages');
-const show=on=>{modal.classList.toggle('open',on);modal.setAttribute('aria-hidden',!on);(on?$('#assistantInput'):$('#openAssistant')).focus()};
-$('#openAssistant').onclick=()=>show(true);
-$('#closeAssistant').onclick=()=>show(false);
-addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))show(false)});
-function say(text,who){const m=document.createElement('div');m.className='chat-message '+who;m.textContent=text;box.append(m);box.scrollTop=box.scrollHeight;return m}
-const answers=[
-  [/python/i,'Week 1: variables and input. Week 2: conditions and loops. Week 3: functions and files. Week 4: build a small project.'],
-  [/electric|circuit|simulat/i,'Start with Ohm’s and Kirchhoff’s laws, then simulate RC circuits, rectifiers and op-amps before power electronics.'],
-  [/data/i,'Learn Python basics, simple statistics, then pandas and charts.'],
-  [/\b(ai|project)/i,'Try a study-notes summariser, a FAQ chatbot or an image sorter.']
-];
-function ask(q){say(q,'user');const wait=say('Typing…','bot');setTimeout(()=>wait.textContent=(answers.find(a=>a[0].test(q))||[,'Tell me your level and goal, or send an enquiry and a mentor can help.'])[1],600)}
-$$('[data-prompt]').forEach(b=>b.onclick=()=>ask(b.dataset.prompt));
-$('#assistantForm').onsubmit=e=>{e.preventDefault();const i=$('#assistantInput');if(i.value.trim())ask(i.value.trim());i.value=''};
-</script>
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      document.querySelectorAll(".reveal").forEach(element => {
+        observer.observe(element);
+      });
+    }
+  </script>
+
 </body>
 </html>
