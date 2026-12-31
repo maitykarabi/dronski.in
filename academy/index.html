@@ -58,7 +58,7 @@ nav{display:flex;gap:22px;align-items:center;font-size:.92rem}nav a:hover{color:
 .course-top,.course-meta,.course-bottom,.pricing-card-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:.75rem;color:var(--muted)}
 .course-tag{color:var(--blue);font-weight:700}
 .course-art{height:110px;margin:14px 0;border-radius:10px;background:var(--ink);color:var(--cyan);display:grid;place-items:center;font:700 1rem "Manrope"}
-.course-art>:not(.art-label){display:none}
+.course-art>img{display:none}
 .course-bottom{margin-top:auto;padding-top:18px;align-items:center;font-size:1rem;color:var(--ink)}
 .text-link{background:none;border:0;color:var(--blue);font-weight:700}
 .fine-print{font-size:.8rem;color:var(--muted);margin-top:20px}
@@ -121,6 +121,23 @@ input:not([type=range]),select,textarea{background:#0b160f;color:var(--text);bor
 .art-label{position:absolute;left:16px;bottom:12px;background:#08120de6;padding:4px 10px;font-size:.75rem}
 .electrical-package-section .scope{margin-bottom:24px}
 @media(max-width:980px){.course-card,.course-card:nth-child(n){grid-column:1/-1}}
+/* v4: animated packages */
+.course-grid{align-items:start}
+.anim{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:10px;background:radial-gradient(circle,#1b3020,#08120d 75%);color:var(--blue)}
+.anim i{font-style:normal}
+.type{flex-direction:column;align-items:flex-start;padding:0 28px;font:14px/1.6 monospace}
+.type i{white-space:nowrap;overflow:hidden;max-width:100%;animation:typing 6s steps(24) infinite both}
+@keyframes typing{0%{clip-path:inset(0 100% 0 0)}20%,85%{clip-path:inset(0 0 0 0)}100%{clip-path:inset(0 0 0 0);opacity:0}}
+.bars{align-items:flex-end;padding-bottom:58px}
+.bars i{width:24px;height:130px;background:var(--blue);transform-origin:bottom;animation:grow 1.6s ease-in-out infinite alternate}
+@keyframes grow{from{transform:scaleY(.2)}to{transform:scaleY(1)}}
+.flow i{border:2px solid var(--blue);border-radius:4px;padding:14px;animation:light 2.4s infinite}
+.flow i+i{margin-left:30px;position:relative}.flow i+i::before{content:"→";position:absolute;left:-29px}
+@keyframes light{30%{background:var(--blue);color:#10180e}60%{background:transparent}}
+.anim svg{width:90%;fill:none;stroke:var(--blue);stroke-width:3;stroke-dasharray:14 6;animation:dash 1s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-20}}
+.syllabus{margin-top:14px;padding:12px 14px;background:#0b160f}.syllabus ol{margin:10px 0 0 18px;font-size:.9rem}.syllabus p{font-size:.85rem}
+.fit{margin:10px 0;font-size:.9rem}.meter{display:flex;gap:5px}.meter i{flex:1;height:5px;background:#1d3925}.meter i.on{background:var(--blue);animation:pulse 2s infinite}
 </style>
 
 </head>
@@ -166,40 +183,41 @@ input:not([type=range]),select,textarea{background:#0b160f;color:var(--text);bor
       <div class="course-grid" id="courseGrid">
         <article class="course-card featured-course">
           <div class="course-top"><span class="course-tag">MOST POPULAR</span><span class="course-number">01</span></div>
-          <div class="course-art art-ai"><img src="https://dronski.in/public/assests/agriculture.jpg" alt="" loading="lazy"><div class="art-grid"></div><div class="art-symbol">✳</div><span class="art-label">GENERATIVE AI</span></div>
-          <div class="course-content"><div class="course-meta"><span>BEGINNER FRIENDLY</span><span>4 WEEKS*</span></div><h3>AI Tools & Prompting</h3><p>Use modern AI tools to research, create, plan and work smarter. Learn practical prompting and responsible AI workflows.</p><div class="course-bottom"><strong>From ₹499</strong><button class="text-link enroll-course" data-course="AI Tools & Prompting">View program ↗</button></div></div>
+          <div class="course-art"><div class="anim type"><i class="" style="animation-delay:0.0s">&gt; Summarise my notes</i><i class="" style="animation-delay:1.2s">Reading the notes…</i><i class="" style="animation-delay:2.4s">3 key points ready ✓</i></div><span class="art-label">Generative AI</span></div>
+          <div class="course-content"><div class="course-meta"><span>BEGINNER FRIENDLY</span><span>4 WEEKS*</span></div><h3>AI Tools & Prompting</h3><p>Use modern AI tools to research, create, plan and work smarter. Learn practical prompting and responsible AI workflows.</p><details class="syllabus"><summary>What you’ll learn <span>＋</span></summary><ol><li>Week 1: how AI tools work and their limits</li><li>Week 2: writing clear prompts</li><li>Week 3: research, writing and planning</li><li>Week 4: your own AI workflow</li></ol><p><b>Tools:</b> ChatGPT-style assistants</p><p><b>Sample project:</b> A personal study or work assistant workflow</p></details>
+            <div class="course-bottom"><strong>From ₹499</strong><button class="text-link enroll-course" data-course="AI Tools & Prompting">View program ↗</button></div></div>
         </article>
         <article class="course-card">
           <div class="course-top"><span class="course-tag tag-muted">FOUNDATION</span><span class="course-number">02</span></div>
-          <div class="course-art art-python"><img src="https://dronski.in/public/assests/agri-drone.jpg" alt="" loading="lazy"><div class="code-lines"><i></i><i></i><i></i><i></i></div><div class="python-mark">Py</div><span class="art-label">PYTHON</span></div>
-          <div class="course-content"><div class="course-meta"><span>ZERO TO CONFIDENT</span><span>6 WEEKS*</span></div><h3>Python from Zero</h3><p>Build a strong coding foundation with clear explanations, coding exercises and practical mini-projects.</p><div class="course-bottom"><strong>From ₹999</strong><button class="text-link enroll-course" data-course="Python from Zero">View program ↗</button></div></div>
+          <div class="course-art"><div class="anim type"><i class="" style="animation-delay:0.0s">for day in range(1, 31):</i><i class="" style="animation-delay:1.2s">&nbsp;&nbsp;practise(day)</i><i class="" style="animation-delay:2.4s">print("Project built!")</i></div><span class="art-label">Python</span></div>
+          <div class="course-content"><div class="course-meta"><span>ZERO TO CONFIDENT</span><span>6 WEEKS*</span></div><h3>Python from Zero</h3><p>Build a strong coding foundation with clear explanations, coding exercises and practical mini-projects.</p><details class="syllabus"><summary>What you’ll learn <span>＋</span></summary><ol><li>Weeks 1–2: variables, input and conditions</li><li>Weeks 3–4: loops, functions and lists</li><li>Week 5: files and error handling</li><li>Week 6: mini-project</li></ol><p><b>Tools:</b> Python, VS Code</p><p><b>Sample project:</b> An expense tracker or quiz app</p></details>
+            <div class="course-bottom"><strong>From ₹999</strong><button class="text-link enroll-course" data-course="Python from Zero">View program ↗</button></div></div>
         </article>
         <article class="course-card">
           <div class="course-top"><span class="course-tag tag-muted">BUILD & APPLY</span><span class="course-number">03</span></div>
-          <div class="course-art art-data"><img src="https://dronski.in/public/assests/stpi_fasal.jpg" alt="" loading="lazy"><div class="data-bars"><i></i><i></i><i></i><i></i><i></i></div><div class="data-orbit"></div><span class="art-label">DATA + INSIGHTS</span></div>
-          <div class="course-content"><div class="course-meta"><span>FOUNDATION REQUIRED</span><span>6 WEEKS*</span></div><h3>Data Science Essentials</h3><p>Explore data, create visualisations and learn the fundamentals behind data-driven decisions.</p><div class="course-bottom"><strong>From ₹1,499</strong><button class="text-link enroll-course" data-course="Data Science Essentials">View program ↗</button></div></div>
+          <div class="course-art"><div class="anim bars"><i class="" style="animation-delay:0.0s"></i><i class="" style="animation-delay:0.2s"></i><i class="" style="animation-delay:0.4s"></i><i class="" style="animation-delay:0.6s"></i><i class="" style="animation-delay:0.8s"></i><i class="" style="animation-delay:1.0s"></i><i class="" style="animation-delay:1.2s"></i></div><span class="art-label">Data and insights</span></div>
+          <div class="course-content"><div class="course-meta"><span>FOUNDATION REQUIRED</span><span>6 WEEKS*</span></div><h3>Data Science Essentials</h3><p>Explore data, create visualisations and learn the fundamentals behind data-driven decisions.</p><details class="syllabus"><summary>What you’ll learn <span>＋</span></summary><ol><li>Weeks 1–2: cleaning data with pandas</li><li>Weeks 3–4: charts and basic statistics</li><li>Week 5: asking questions of a dataset</li><li>Week 6: present your findings</li></ol><p><b>Tools:</b> pandas, Matplotlib, Jupyter</p><p><b>Sample project:</b> An analysis report on a public dataset</p></details>
+            <div class="course-bottom"><strong>From ₹1,499</strong><button class="text-link enroll-course" data-course="Data Science Essentials">View program ↗</button></div></div>
         </article>
         <article class="course-card">
           <div class="course-top"><span class="course-tag tag-muted">PRACTICAL</span><span class="course-number">04</span></div>
-          <div class="course-art art-auto"><img src="https://dronski.in/public/assests/agriculture.jpg" alt="" loading="lazy"><div class="auto-node n1">IN</div><div class="auto-node n2">AI</div><div class="auto-node n3">OUT</div><div class="auto-line"></div><span class="art-label">WORKFLOW AUTOMATION</span></div>
-          <div class="course-content"><div class="course-meta"><span>BEGINNER / INTERMEDIATE</span><span>4 WEEKS*</span></div><h3>AI & Workflow Automation</h3><p>Understand APIs and automation patterns to streamline repetitive tasks and prototype useful workflows.</p><div class="course-bottom"><strong>From ₹1,999</strong><button class="text-link enroll-course" data-course="AI & Workflow Automation">View program ↗</button></div></div>
+          <div class="course-art"><div class="anim flow"><i class="" style="animation-delay:0.0s">Form</i><i class="" style="animation-delay:0.8s">AI</i><i class="" style="animation-delay:1.6s">Email</i></div><span class="art-label">Workflow automation</span></div>
+          <div class="course-content"><div class="course-meta"><span>BEGINNER / INTERMEDIATE</span><span>4 WEEKS*</span></div><h3>AI & Workflow Automation</h3><p>Understand APIs and automation patterns to streamline repetitive tasks and prototype useful workflows.</p><details class="syllabus"><summary>What you’ll learn <span>＋</span></summary><ol><li>Week 1: triggers, steps and data</li><li>Week 2: APIs and JSON</li><li>Week 3: adding AI to a workflow</li><li>Week 4: testing and handling failures</li></ol><p><b>Tools:</b> APIs and a no-code automation tool</p><p><b>Sample project:</b> An enquiry-to-reply workflow</p></details>
+            <div class="course-bottom"><strong>From ₹1,999</strong><button class="text-link enroll-course" data-course="AI & Workflow Automation">View program ↗</button></div></div>
         </article>
         <article class="course-card electrical-course">
           <div class="course-top"><span class="course-tag tag-muted">NEW TRACK</span><span class="course-number">05</span></div>
-          <div class="course-art art-data electrical-art"><img src="https://dronski.in/public/assests/mppt-solar.jpg" alt="" loading="lazy">
-            <div class="data-bars"><i></i><i></i><i></i><i></i><i></i></div>
-            <div class="electrical-symbol">∿</div>
-            <span class="art-label">ELECTRICAL + SIMULATION</span>
-          </div>
+          <div class="course-art"><div class="anim"><svg viewBox="0 0 240 80"><path d="M0 40 Q20 0 40 40 T80 40 T120 40 T160 40 T200 40 T240 40"/></svg></div><span class="art-label">Electrical and simulation</span></div>
           <div class="course-content">
             <div class="course-meta"><span>FOUNDATION TO PRACTICAL</span><span>8 WEEKS*</span></div>
             <h3>Electrical & Electronics Simulation</h3>
             <p>Understand electrical circuits, electronics and power systems through guided simulation exercises and practical design projects.</p>
+            <details class="syllabus"><summary>What you’ll learn <span>＋</span></summary><ol><li>Weeks 1–2: circuit laws and components</li><li>Weeks 3–4: simulation and waveforms</li><li>Weeks 5–6: power electronics basics</li><li>Week 7: PCB layout</li><li>Week 8: mini-project</li></ol><p><b>Tools:</b> LTspice, KiCad (subject to batch)</p><p><b>Sample project:</b> A simulated rectifier with filter</p></details>
             <div class="course-bottom"><strong>Enquire for fee</strong><button class="text-link enroll-course" data-course="Electrical & Electronics Simulation Package">View program ↗</button></div>
           </div>
         </article>
       </div>
-      <p class="fine-print">*Durations are indicative and may change by batch. Course outlines, instructor details and schedules should be confirmed before enrolment.</p>
+      <p class="fine-print">*Syllabus, tools and sample projects are indicative. Durations are indicative and may change by batch. Course outlines, instructor details and schedules should be confirmed before enrolment.</p>
     </section>
 
     <section class="section section-wrap electrical-package-section" id="electrical-package">
@@ -288,7 +306,7 @@ input:not([type=range]),select,textarea{background:#0b160f;color:var(--text);bor
               <span class="pricing-card-icon" aria-hidden="true">↗</span>
             </div>
             <h3>Explore</h3>
-            <p class="plan-desc">A focused starting point for learners who want to build confidence in one selected topic.</p>
+            <p class="plan-desc">A focused starting point for learners who want to build confidence in one selected topic.</p><div class="fit"><b>Best for:</b> Trying one topic first</div><div class="meter" aria-label="Depth 1 of 3"><i class="on" style="animation-delay:0.0s"></i><i class="" style="animation-delay:0.3s"></i><i class="" style="animation-delay:0.6s"></i></div>
             <div class="pricing-price-wrap">
               <span class="pricing-price-caption">STARTING FROM</span>
               <div class="price">₹499<span> onwards</span></div>
@@ -311,7 +329,7 @@ input:not([type=range]),select,textarea{background:#0b160f;color:var(--text);bor
               <span class="pricing-card-icon" aria-hidden="true">⌘</span>
             </div>
             <h3>Build</h3>
-            <p class="plan-desc">For learners ready to move beyond the basics with structured practice and project guidance.</p>
+            <p class="plan-desc">For learners ready to move beyond the basics with structured practice and project guidance.</p><div class="fit"><b>Best for:</b> Building a portfolio project</div><div class="meter" aria-label="Depth 2 of 3"><i class="on" style="animation-delay:0.0s"></i><i class="on" style="animation-delay:0.3s"></i><i class="" style="animation-delay:0.6s"></i></div>
             <div class="pricing-price-wrap">
               <span class="pricing-price-caption">INDICATIVE PACKAGE PRICE</span>
               <div class="price">₹2,999<span> package</span></div>
@@ -335,7 +353,7 @@ input:not([type=range]),select,textarea{background:#0b160f;color:var(--text);bor
             </div>
             <span class="pricing-new-label">SPECIALISED LEARNING</span>
             <h3>Electrical + Simulation</h3>
-            <p class="plan-desc">A dedicated pathway connecting electrical fundamentals, electronics and simulation-led design practice.</p>
+            <p class="plan-desc">A dedicated pathway connecting electrical fundamentals, electronics and simulation-led design practice.</p><div class="fit"><b>Best for:</b> Engineering students and beginners</div><div class="meter" aria-label="Depth 3 of 3"><i class="on" style="animation-delay:0.0s"></i><i class="on" style="animation-delay:0.3s"></i><i class="on" style="animation-delay:0.6s"></i></div>
             <div class="pricing-price-wrap">
               <span class="pricing-price-caption">PERSONALISED FEE</span>
               <div class="price pricing-custom-price">Enquire<span> for fee</span></div>
@@ -358,7 +376,7 @@ input:not([type=range]),select,textarea{background:#0b160f;color:var(--text);bor
               <span class="pricing-card-icon" aria-hidden="true">＋</span>
             </div>
             <h3>Team / Campus</h3>
-            <p class="plan-desc">Custom workshops and cohort-based learning for colleges, teams and organisations.</p>
+            <p class="plan-desc">Custom workshops and cohort-based learning for colleges, teams and organisations.</p><div class="fit"><b>Best for:</b> Colleges and teams</div><div class="meter custom"><i class="on"></i></div>
             <div class="pricing-price-wrap">
               <span class="pricing-price-caption">BUILT AROUND YOUR NEEDS</span>
               <div class="price pricing-custom-price">Let's talk<span> scope</span></div>
