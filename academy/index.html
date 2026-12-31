@@ -1,58 +1,773 @@
 
-<section class="electrical-academy" id="electrical-simulation">
-  <div class="section-inner">
-    <div class="section-topline">
-      <span>DRONSKI ACADEMY / ENGINEERING</span>
-      <span>02 — TECHNICAL LEARNING</span>
-    </div>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#08120d">
 
-    <div class="electrical-layout">
-      <div class="electrical-copy">
-        <p class="electrical-label">ENGINEERING SIMULATION PROGRAM</p>
-        <h2>
-          Understand. Simulate.
-          <span>Engineer the Future.</span>
-        </h2>
-        <p>
-          Develop practical skills in electrical and electronics
-          simulation. Learn to analyse circuits, explore power
-          electronics, understand electromagnetic behaviour and
-          solve engineering problems through simulation-based projects.
+  <title>Dronski Academy | Engineering, Simulation & Technology</title>
+
+  <meta name="description" content="Dronski Academy offers practical learning in electrical engineering, electronics simulation, power electronics, drones, agriculture technology and renewable energy.">
+
+  <link rel="icon" href="../assests/favicon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+  <!-- NAVIGATION -->
+  <header class="site-header">
+    <a href="#home" class="brand">
+      <img src="../assests/logo.png" alt="Dronski logo">
+      <span>DRONSKI <small>ACADEMY</small></span>
+    </a>
+
+    <button class="menu-button" id="menuButton"
+      aria-label="Toggle navigation" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav class="navigation" id="navigation">
+      <a href="#home">Home</a>
+      <a href="#programs">Programs</a>
+      <a href="#simulation">Simulation</a>
+      <a href="#learning">Learning</a>
+      <a href="#about">About</a>
+      <a href="#contact" class="nav-cta">Enquire Now ↗</a>
+    </nav>
+  </header>
+
+
+  <main>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+
+      <div class="hero-background"></div>
+      <div class="hero-overlay"></div>
+
+      <div class="hero-content">
+
+        <div class="eyebrow">
+          <span class="green-dot"></span>
+          DRONSKI LEARNING & INNOVATION PLATFORM
+        </div>
+
+        <h1>
+          Learn to Engineer.
+          <span>Build What’s Next.</span>
+        </h1>
+
+        <p class="hero-description">
+          Explore engineering simulation, electrical systems,
+          electronics, drone technology and intelligent solutions
+          through practical, project-oriented learning.
         </p>
-        <a class="electrical-cta"
-           href="mailto:dronskipvtltd@gmail.com?subject=Electrical%20Simulation%20Training">
-          Enquire About Training →
+
+        <div class="hero-actions">
+          <a href="#programs" class="button button-primary">
+            Explore Programs →
+          </a>
+
+          <a href="#simulation" class="button button-outline">
+            Discover Simulation
+          </a>
+        </div>
+
+        <div class="hero-bottom">
+          <span>ENGINEERING</span>
+          <span>SIMULATION</span>
+          <span>TECHNOLOGY</span>
+          <span>INNOVATION</span>
+        </div>
+
+      </div>
+
+      <div class="hero-side">
+        <span>LEARN</span>
+        <span>SIMULATE</span>
+        <span>CREATE</span>
+      </div>
+
+    </section>
+
+
+    <!-- INTRO STRIP -->
+    <section class="intro-strip">
+      <div class="intro-inner">
+        <div>
+          <span class="intro-number">01</span>
+          <span>Understand the fundamentals</span>
+        </div>
+
+        <div>
+          <span class="intro-number">02</span>
+          <span>Learn engineering tools</span>
+        </div>
+
+        <div>
+          <span class="intro-number">03</span>
+          <span>Build practical projects</span>
+        </div>
+
+        <div>
+          <span class="intro-number">04</span>
+          <span>Develop industry skills</span>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ABOUT -->
+    <section class="section about-section" id="about">
+
+      <div class="section-inner">
+
+        <div class="section-heading">
+          <span class="section-label">01 / ABOUT THE ACADEMY</span>
+          <span class="section-index">LEARNING FOR THE FUTURE</span>
+        </div>
+
+        <div class="about-grid">
+
+          <div class="about-heading">
+            <h2>
+              Knowledge becomes powerful when you
+              <span>put it into practice.</span>
+            </h2>
+          </div>
+
+          <div class="about-description">
+            <p>
+              Dronski Academy is a technology-focused learning
+              initiative designed to connect engineering fundamentals
+              with practical applications.
+            </p>
+
+            <p>
+              Our learning direction combines electrical and
+              electronics engineering, simulation, intelligent
+              technologies, drone applications and sustainable
+              engineering.
+            </p>
+
+            <a href="#learning" class="text-link">
+              Explore our approach →
+            </a>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- PROGRAMS -->
+    <section class="section programs-section" id="programs">
+
+      <div class="section-inner">
+
+        <div class="section-heading">
+          <span class="section-label">02 / LEARNING DOMAINS</span>
+          <span class="section-index">EXPLORE YOUR INTEREST</span>
+        </div>
+
+        <div class="program-heading">
+          <h2>Explore the world of <span>technology.</span></h2>
+          <p>
+            Discover learning pathways across engineering,
+            simulation and emerging technology.
+          </p>
+        </div>
+
+        <div class="program-grid">
+
+          <article class="program-card">
+            <div class="program-image image-electrical"></div>
+            <div class="program-info">
+              <span>01 / ELECTRICAL ENGINEERING</span>
+              <h3>Electrical Systems</h3>
+              <p>
+                Electrical fundamentals, circuit analysis,
+                machines and power system concepts.
+              </p>
+              <a href="#simulation">Explore domain ↗</a>
+            </div>
+          </article>
+
+          <article class="program-card">
+            <div class="program-image image-electronics"></div>
+            <div class="program-info">
+              <span>02 / ELECTRONICS</span>
+              <h3>Electronics & Embedded Systems</h3>
+              <p>
+                Electronic circuits, control systems,
+                embedded technologies and PCB fundamentals.
+              </p>
+              <a href="#simulation">Explore domain ↗</a>
+            </div>
+          </article>
+
+          <article class="program-card">
+            <div class="program-image image-drone"></div>
+            <div class="program-info">
+              <span>03 / AEROSPACE TECHNOLOGY</span>
+              <h3>Drone Technology</h3>
+              <p>
+                UAV fundamentals, flight systems, sensors
+                and intelligent drone applications.
+              </p>
+              <a href="#learning">Explore domain ↗</a>
+            </div>
+          </article>
+
+          <article class="program-card">
+            <div class="program-image image-energy"></div>
+            <div class="program-info">
+              <span>04 / SUSTAINABLE TECHNOLOGY</span>
+              <h3>Renewable Energy</h3>
+              <p>
+                Solar energy systems, power conversion,
+                energy monitoring and sustainability.
+              </p>
+              <a href="#learning">Explore domain ↗</a>
+            </div>
+          </article>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ELECTRICAL SIMULATION -->
+    <section class="section simulation-section" id="simulation">
+
+      <div class="section-inner">
+
+        <div class="section-heading">
+          <span class="section-label">03 / ENGINEERING SIMULATION</span>
+          <span class="section-index">FEATURED LEARNING DIVISION</span>
+        </div>
+
+        <div class="simulation-hero">
+
+          <div class="simulation-copy">
+
+            <span class="simulation-kicker">
+              DESIGN / MODEL / SIMULATE / ANALYSE
+            </span>
+
+            <h2>
+              Understand.
+              Simulate.
+              <span>Engineer the Future.</span>
+            </h2>
+
+            <p>
+              Move beyond theoretical concepts. Learn how engineering
+              simulation helps model, analyse and understand real-world
+              electrical and electronic systems.
+            </p>
+
+            <a href="#simulation-courses" class="button button-primary">
+              Explore Simulation Areas →
+            </a>
+
+          </div>
+
+          <div class="simulation-visual">
+            <div class="visual-grid"></div>
+
+            <div class="circuit-display">
+              <div class="circuit-top">ENGINEERING / SIMULATION</div>
+
+              <svg viewBox="0 0 500 340" role="img"
+                aria-label="Illustrative electronic circuit diagram">
+
+                <g fill="none" stroke="#b4f477"
+                  stroke-width="2.2" stroke-linecap="round">
+
+                  <path d="M65 100 H155 V170 H245 V100 H340"/>
+                  <path d="M65 100 V260 H155 V200 H245 V260 H340 V100"/>
+                  <path d="M340 100 H430 V260 H340"/>
+                  <path d="M155 170 V200"/>
+                  <path d="M245 100 V170"/>
+                  <path d="M340 100 V170"/>
+
+                  <rect x="145" y="155" width="20" height="30"/>
+                  <rect x="235" y="155" width="20" height="30"/>
+                  <rect x="330" y="155" width="20" height="30"/>
+
+                </g>
+
+                <g fill="#b4f477">
+                  <circle cx="65" cy="100" r="5"/>
+                  <circle cx="155" cy="170" r="5"/>
+                  <circle cx="245" cy="100" r="5"/>
+                  <circle cx="340" cy="100" r="5"/>
+                  <circle cx="430" cy="260" r="5"/>
+                </g>
+
+                <g fill="#d8e8d4" font-size="11">
+                  <text x="65" y="80">INPUT</text>
+                  <text x="155" y="140">R1</text>
+                  <text x="245" y="140">C1</text>
+                  <text x="340" y="140">OUTPUT</text>
+                  <text x="65" y="285">CIRCUIT MODEL</text>
+                </g>
+
+              </svg>
+
+              <div class="circuit-bottom">
+                <span>MODEL: ACTIVE</span>
+                <span>STATUS: SIMULATION</span>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div class="simulation-courses" id="simulation-courses">
+
+          <article class="simulation-card">
+            <span class="course-number">01</span>
+            <div class="course-icon">⌁</div>
+            <span class="course-category">CIRCUIT DESIGN</span>
+            <h3>Electrical Circuit Simulation</h3>
+            <p>
+              DC and AC analysis, network theory,
+              circuit modelling and component behaviour.
+            </p>
+            <a href="#contact">Enquire about this area →</a>
+          </article>
+
+          <article class="simulation-card">
+            <span class="course-number">02</span>
+            <div class="course-icon">ϟ</div>
+            <span class="course-category">POWER ENGINEERING</span>
+            <h3>Power Electronics</h3>
+            <p>
+              Rectifiers, DC-DC converters, inverters
+              and power conversion systems.
+            </p>
+            <a href="#contact">Enquire about this area →</a>
+          </article>
+
+          <article class="simulation-card">
+            <span class="course-number">03</span>
+            <div class="course-icon">◎</div>
+            <span class="course-category">ELECTROMAGNETICS</span>
+            <h3>Electromagnetic Simulation</h3>
+            <p>
+              Magnetic fields, electric machines
+              and electromagnetic analysis.
+            </p>
+            <a href="#contact">Enquire about this area →</a>
+          </article>
+
+          <article class="simulation-card">
+            <span class="course-number">04</span>
+            <div class="course-icon">▦</div>
+            <span class="course-category">ELECTRONICS DESIGN</span>
+            <h3>PCB & Electronics Simulation</h3>
+            <p>
+              Electronic system design, PCB fundamentals,
+              signal integrity and thermal analysis.
+            </p>
+            <a href="#contact">Enquire about this area →</a>
+          </article>
+
+          <article class="simulation-card">
+            <span class="course-number">05</span>
+            <div class="course-icon">⌘</div>
+            <span class="course-category">CONTROL SYSTEMS</span>
+            <h3>Control System Simulation</h3>
+            <p>
+              System modelling, dynamic response,
+              feedback and control fundamentals.
+            </p>
+            <a href="#contact">Enquire about this area →</a>
+          </article>
+
+          <article class="simulation-card">
+            <span class="course-number">06</span>
+            <div class="course-icon">↗</div>
+            <span class="course-category">ENERGY SYSTEMS</span>
+            <h3>Renewable Energy Simulation</h3>
+            <p>
+              Solar PV modelling, energy conversion
+              and system performance analysis.
+            </p>
+            <a href="#contact">Enquire about this area →</a>
+          </article>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- SOFTWARE AND REFERENCES -->
+    <section class="section software-section">
+
+      <div class="section-inner">
+
+        <div class="section-heading">
+          <span class="section-label">04 / SIMULATION ECOSYSTEM</span>
+          <span class="section-index">ENGINEERING TOOLS & RESOURCES</span>
+        </div>
+
+        <div class="software-layout">
+
+          <div>
+            <h2>
+              Learn the tools.
+              <span>Understand the engineering.</span>
+            </h2>
+
+            <p>
+              Explore simulation workflows and engineering concepts
+              through appropriate industry tools. Specific software
+              modules will be announced as training programs are developed.
+            </p>
+          </div>
+
+          <div class="software-list">
+            <div><span>01</span> Circuit & System Simulation</div>
+            <div><span>02</span> Power Electronics Modelling</div>
+            <div><span>03</span> Electromagnetic Analysis</div>
+            <div><span>04</span> PCB & Electronic Design</div>
+            <div><span>05</span> Renewable Energy Modelling</div>
+          </div>
+
+        </div>
+
+        <div class="reference-panel">
+          <div>
+            <span class="reference-label">ENGINEERING TRAINING REFERENCE</span>
+            <h3>Explore established simulation learning platforms.</h3>
+            <p>
+              Discover external engineering education resources
+              alongside the Dronski Academy learning initiative.
+            </p>
+          </div>
+
+          <div class="reference-links">
+            <a href="https://simtec-europe.com/"
+              target="_blank" rel="noopener noreferrer">
+              SIMTEC Europe ↗
+            </a>
+
+            <a href="https://cademindi.trainercentralsite.in/"
+              target="_blank" rel="noopener noreferrer">
+              CADEMINDI ↗
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- LEARNING PROCESS -->
+    <section class="section learning-section" id="learning">
+
+      <div class="section-inner">
+
+        <div class="section-heading">
+          <span class="section-label">05 / OUR LEARNING APPROACH</span>
+          <span class="section-index">FROM KNOWLEDGE TO APPLICATION</span>
+        </div>
+
+        <div class="learning-heading">
+          <h2>A structured path to <span>practical knowledge.</span></h2>
+        </div>
+
+        <div class="learning-grid">
+
+          <article>
+            <span class="learning-step">01</span>
+            <h3>Learn</h3>
+            <p>
+              Build strong foundations through concepts,
+              guided explanations and structured modules.
+            </p>
+          </article>
+
+          <article>
+            <span class="learning-step">02</span>
+            <h3>Simulate</h3>
+            <p>
+              Understand system behaviour using simulation
+              and engineering analysis.
+            </p>
+          </article>
+
+          <article>
+            <span class="learning-step">03</span>
+            <h3>Experiment</h3>
+            <p>
+              Explore parameters, test ideas and
+              understand practical engineering challenges.
+            </p>
+          </article>
+
+          <article>
+            <span class="learning-step">04</span>
+            <h3>Create</h3>
+            <p>
+              Apply your learning through guided projects
+              and technical problem solving.
+            </p>
+          </article>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- PROJECTS -->
+    <section class="section projects-section">
+
+      <div class="section-inner">
+
+        <div class="section-heading">
+          <span class="section-label">06 / PROJECT-ORIENTED LEARNING</span>
+          <span class="section-index">APPLICATION OVER THEORY</span>
+        </div>
+
+        <div class="projects-heading">
+          <h2>Ideas become real through <span>projects.</span></h2>
+          <p>
+            Illustrative project themes that can be explored
+            through guided engineering learning.
+          </p>
+        </div>
+
+        <div class="project-grid">
+
+          <article class="project-card">
+            <div class="project-image project-one"></div>
+            <div class="project-content">
+              <span>POWER ELECTRONICS</span>
+              <h3>DC-DC Converter Modelling</h3>
+              <p>Explore switching behaviour and power conversion.</p>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-image project-two"></div>
+            <div class="project-content">
+              <span>RENEWABLE ENERGY</span>
+              <h3>Solar PV System Analysis</h3>
+              <p>Understand solar system output and performance.</p>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-image project-three"></div>
+            <div class="project-content">
+              <span>ELECTRONICS</span>
+              <h3>Electronic Circuit Design</h3>
+              <p>Model circuits and examine component response.</p>
+            </div>
+          </article>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- FAQ -->
+    <section class="section faq-section">
+
+      <div class="section-inner">
+
+        <div class="section-heading">
+          <span class="section-label">07 / FREQUENTLY ASKED QUESTIONS</span>
+          <span class="section-index">KNOW BEFORE YOU BEGIN</span>
+        </div>
+
+        <div class="faq-grid">
+
+          <div>
+            <h2>Questions about <span>learning?</span></h2>
+            <p>
+              Get in touch with Dronski Academy for information
+              about upcoming programs and training opportunities.
+            </p>
+          </div>
+
+          <div class="faq-list">
+
+            <details>
+              <summary>Who can join Dronski Academy?</summary>
+              <p>
+                Students, graduates and engineering enthusiasts
+                interested in technology and practical learning.
+                Individual program prerequisites may vary.
+              </p>
+            </details>
+
+            <details>
+              <summary>Are simulation courses practical?</summary>
+              <p>
+                Our planned simulation learning pathways focus
+                on engineering concepts, modelling and
+                project-oriented practice.
+              </p>
+            </details>
+
+            <details>
+              <summary>Which software will be covered?</summary>
+              <p>
+                Software selections will depend on the subject,
+                course level and program availability.
+                Contact us for the latest details.
+              </p>
+            </details>
+
+            <details>
+              <summary>How can I enquire about a program?</summary>
+              <p>
+                Send an email to dronskipvtltd@gmail.com
+                with your preferred subject and learning interests.
+              </p>
+            </details>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- CONTACT -->
+    <section class="contact-section" id="contact">
+
+      <div class="contact-inner">
+
+        <span class="contact-label">YOUR NEXT STEP STARTS HERE</span>
+
+        <h2>
+          Turn your curiosity
+          <span>into capability.</span>
+        </h2>
+
+        <p>
+          Interested in engineering simulation, electrical systems
+          or emerging technologies? Connect with Dronski Academy.
+        </p>
+
+        <a class="button button-primary"
+          href="mailto:dronskipvtltd@gmail.com?subject=Dronski%20Academy%20Enquiry">
+          Contact Dronski Academy ↗
         </a>
+
+        <div class="contact-email">
+          dronskipvtltd@gmail.com
+        </div>
+
       </div>
 
-      <div class="electrical-courses">
-        <article>
-          <span>01 / CIRCUITS</span>
-          <h3>Electrical Circuit Simulation</h3>
-          <p>DC and AC analysis, circuit modelling and component behaviour.</p>
-        </article>
-        <article>
-          <span>02 / POWER</span>
-          <h3>Power Electronics</h3>
-          <p>Converters, inverters, rectifiers and power system fundamentals.</p>
-        </article>
-        <article>
-          <span>03 / FIELDS</span>
-          <h3>Electromagnetic Simulation</h3>
-          <p>Electric machines, magnetic fields and electromagnetic analysis.</p>
-        </article>
-        <article>
-          <span>04 / ELECTRONICS</span>
-          <h3>PCB & Thermal Simulation</h3>
-          <p>Electronic systems, signal integrity and thermal behaviour.</p>
-        </article>
+    </section>
+
+  </main>
+
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+
+    <div class="footer-main">
+
+      <div class="footer-brand">
+        <a href="#home" class="brand">
+          <img src="../assests/logo.png" alt="Dronski logo">
+          <span>DRONSKI <small>ACADEMY</small></span>
+        </a>
+
+        <p>
+          Engineering knowledge. Practical learning.
+          Technology for tomorrow.
+        </p>
       </div>
+
+      <div class="footer-column">
+        <h4>EXPLORE</h4>
+        <a href="#programs">Programs</a>
+        <a href="#simulation">Simulation</a>
+        <a href="#learning">Learning Approach</a>
+        <a href="#about">About Academy</a>
+      </div>
+
+      <div class="footer-column">
+        <h4>ENGINEERING</h4>
+        <a href="#simulation">Electrical Systems</a>
+        <a href="#simulation">Power Electronics</a>
+        <a href="#simulation">Electronics</a>
+        <a href="#programs">Drone Technology</a>
+      </div>
+
+      <div class="footer-column">
+        <h4>CONNECT</h4>
+        <a href="mailto:dronskipvtltd@gmail.com">Email Us</a>
+        <a href="#contact">Enquiries</a>
+        <a href="https://simtec-europe.com/"
+          target="_blank" rel="noopener noreferrer">SIMTEC Europe ↗</a>
+      </div>
+
     </div>
 
-    <div class="electrical-footer">
-      <span>LEARN THROUGH PRACTICE</span>
-      <span>BUILD REAL ENGINEERING PROJECTS</span>
-      <span>DRONSKI ACADEMY</span>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> DRONSKI ACADEMY</span>
+      <span>AN INITIATIVE BY DRONSKI</span>
+      <a href="../index.html">DRONSKI MAIN WEBSITE ↗</a>
     </div>
-  </div>
-</section>
+
+  </footer>
+
+
+  <script>
+    const menuButton = document.getElementById("menuButton");
+    const navigation = document.getElementById("navigation");
+
+    menuButton.addEventListener("click", () => {
+      const isOpen = navigation.classList.toggle("is-open");
+      menuButton.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    navigation.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        navigation.classList.remove("is-open");
+        menuButton.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+  </script>
+
+</body>
+</html>
