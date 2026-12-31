@@ -1,186 +1,331 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dronski | Smart Agriculture, AI & Technology</title>
+  <meta name="description" content="Dronski builds innovative smart agriculture and drone technology solutions, and empowers learners through Dronski Academy.">
+  <meta name="keywords" content="Dronski, smart agriculture, agricultural drones, AI courses, Python courses, technology academy, India">
+  <meta name="author" content="Dronski Private Limited">
+  <meta name="theme-color" content="#071510">
 
-<title>Dronski | Smart Agriculture Drone Technology</title>
+  <link rel="icon" type="image/png" href="public/assests/favicon.png">
+  <link rel="stylesheet" href="styles.css">
 
-<meta name="description" content="Dronski provides drone-based smart agriculture solutions powered by MPPT technology for efficient, sustainable farming.">
-<meta name="keywords" content="drone agriculture, smart farming, agri drone India, MPPT solar farming, precision agriculture">
-<meta name="author" content="Dronski Private Limited">
-
-<link rel="icon" type="image/png" href="public/assests/favicon.png">
-
-<link rel="stylesheet" href="styles.css">
-
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 
 <body>
 
-<!-- NAVBAR -->
-<nav>
-  <div class="logo">
-    <img src="public/assests/logo.png" alt="Dronski Logo">
-    <div>
-      <h2>Dronski</h2>
-      <span>Smart Agriculture</span>
+  <!-- NAVIGATION -->
+  <nav class="navbar">
+    <a class="brand" href="#home" aria-label="Dronski home">
+      <img src="public/assests/logo.png" alt="Dronski logo">
+      <span class="brand-copy">
+        <strong>DRONSKI</strong>
+        <small>TECHNOLOGY FOR TOMORROW</small>
+      </span>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+
+    <div class="nav-links" id="navLinks">
+      <a href="#home">Home</a>
+      <a href="#technology">Technology</a>
+      <a href="#academy">Academy</a>
+      <a href="#careers">Careers</a>
+      <a href="#contact">Contact</a>
+      <a href="academy/" class="nav-cta">Explore Academy ↗</a>
     </div>
-  </div>
+  </nav>
 
-  <div>
-    <a href="#home">Home</a>
-    <a href="#features">Technology</a>
-    <a href="#careers">Careers</a>
-    <a href="#contact">Contact</a>
-  </div>
-</nav>
+  <main>
 
-<!-- HERO -->
-<header id="home">
-  <video autoplay muted loop playsinline class="bg-video">
-    <source src="public/assests/video.mp4" type="video/mp4">
-  </video>
+    <!-- HERO -->
+    <header class="hero" id="home">
+      <video autoplay muted loop playsinline class="hero-video" poster="public/assests/agriculture.jpg">
+        <source src="public/assests/video.mp4" type="video/mp4">
+      </video>
 
-  <div class="overlay"></div>
+      <div class="hero-shade"></div>
 
-  <div class="hero-content">
-    <h1>Future of Smart Farming</h1>
-    <p>Drone-based agriculture powered by MPPT energy optimization</p>
-    <button class="btn" onclick="scrollToSection()">Explore</button>
-  </div>
-</header>
+      <div class="hero-content reveal">
+        <div class="eyebrow"><span></span> INNOVATION • INTELLIGENCE • IMPACT</div>
+        <h1>Building a smarter<br><span>world with technology.</span></h1>
+        <p>
+          From intelligent agriculture and drone innovation to practical
+          technology education, Dronski is shaping possibilities for tomorrow.
+        </p>
 
-<!-- FEATURES -->
-<section id="features">
-  <h2 class="reveal">Our Technology</h2>
-
-  <div class="grid grid-3">
-
-    <div class="card reveal">
-      <img src="public/assests/agri-drone.jpg" alt="Agri Drone">
-      <div class="card-content">
-        <h3>Extended Flight</h3>
-        <p>Efficient MPPT ensures longer drone operations and improved coverage.</p>
+        <div class="hero-actions">
+          <a href="#technology" class="btn btn-primary">Discover Dronski <span>↗</span></a>
+          <a href="academy/" class="btn btn-outline">Explore Academy</a>
+        </div>
       </div>
-    </div>
 
-    <div class="card reveal">
-      <img src="public/assests/agriculture.jpg" alt="Precision Farming">
-      <div class="card-content">
-        <h3>Precision Farming</h3>
-        <p>Advanced analytics for spraying, monitoring, and yield optimization.</p>
+      <div class="hero-bottom">
+        <span>SMART AGRICULTURE</span>
+        <span>ARTIFICIAL INTELLIGENCE</span>
+        <span>FUTURE-READY LEARNING</span>
       </div>
-    </div>
+    </header>
 
-    <div class="card reveal">
-      <img src="public/assests/mppt-solar.jpg" alt="Solar MPPT">
-      <div class="card-content">
-        <h3>Solar + MPPT</h3>
-        <p>Maximizing solar energy efficiency for sustainable agriculture.</p>
+    <!-- INTRO -->
+    <section class="intro section reveal">
+      <div class="section-label">01 / WHO WE ARE</div>
+      <div class="intro-layout">
+        <h2>Technology should solve real problems.</h2>
+        <div>
+          <p>
+            Dronski Private Limited is focused on building technology-driven
+            solutions that connect innovation with real-world needs.
+            We bring together smart agriculture, engineering, and education
+            to create meaningful impact.
+          </p>
+          <a href="#contact" class="text-link">Connect with our team ↗</a>
+        </div>
       </div>
-    </div>
+    </section>
 
-  </div>
-</section>
+    <!-- TECHNOLOGY -->
+    <section class="section technology-section" id="technology">
+      <div class="section-label reveal">02 / WHAT WE BUILD</div>
 
-<!-- SUPPORT -->
-<section class="cta reveal">
-  <h2>Supported By</h2>
-  <p>Connected with STPI FASAL COE, Pune</p>
-  <img src="public/assests/stpi_fasal.jpg" width="120" alt="STPI Logo">
-</section>
-
-<!-- CAREERS -->
-<section id="careers" class="reveal">
-  <h2>Careers & Internships</h2>
-  <p>Join Dronski and build the future of smart agriculture 🚀</p>
-
-  <div class="grid grid-3">
-
-    <div class="card">
-      <div class="card-content">
-        <h3>Drone Engineering Intern</h3>
-        <p>Work on UAV systems, flight optimization, and hardware integration.</p>
+      <div class="section-heading reveal">
+        <div>
+          <h2>Innovation in action.</h2>
+          <p>Engineering smarter solutions for a changing world.</p>
+        </div>
       </div>
-    </div>
 
-    <div class="card">
-      <div class="card-content">
-        <h3>AI / Data Intern</h3>
-        <p>Develop smart farming analytics and crop intelligence solutions.</p>
+      <div class="technology-grid">
+
+        <article class="feature-card reveal">
+          <div class="feature-image">
+            <img src="public/assests/agri-drone.jpg" alt="Agricultural drone technology" loading="lazy">
+            <span class="feature-number">01</span>
+          </div>
+          <div class="feature-body">
+            <span class="category">AERIAL TECHNOLOGY</span>
+            <h3>Intelligent Drone Systems</h3>
+            <p>
+              Exploring efficient drone operations and engineering
+              solutions for modern agricultural applications.
+            </p>
+          </div>
+        </article>
+
+        <article class="feature-card reveal">
+          <div class="feature-image">
+            <img src="public/assests/agriculture.jpg" alt="Precision agriculture" loading="lazy">
+            <span class="feature-number">02</span>
+          </div>
+          <div class="feature-body">
+            <span class="category">SMART AGRICULTURE</span>
+            <h3>Precision Farming</h3>
+            <p>
+              Supporting smarter farming through monitoring,
+              data-driven insights and agricultural innovation.
+            </p>
+          </div>
+        </article>
+
+        <article class="feature-card reveal">
+          <div class="feature-image">
+            <img src="public/assests/mppt-solar.jpg" alt="Solar MPPT technology" loading="lazy">
+            <span class="feature-number">03</span>
+          </div>
+          <div class="feature-body">
+            <span class="category">ENERGY ENGINEERING</span>
+            <h3>Solar & MPPT Technology</h3>
+            <p>
+              Exploring energy optimization and sustainable
+              power solutions for technology applications.
+            </p>
+          </div>
+        </article>
+
       </div>
-    </div>
+    </section>
 
-    <div class="card">
-      <div class="card-content">
-        <h3>Embedded Systems Intern</h3>
-        <p>Work on MPPT systems, sensors, and real-time control systems.</p>
+    <!-- ACADEMY -->
+    <section class="academy-section" id="academy">
+      <div class="academy-glow"></div>
+
+      <div class="academy-content reveal">
+        <div class="section-label">03 / LEARN WITH DRONSKI</div>
+        <div class="academy-tag"> <span></span> DRONSKI ACADEMY</div>
+
+        <h2>Learn today.<br><span>Build tomorrow.</span></h2>
+
+        <p>
+          Turn your curiosity into practical skills. Explore technology
+          courses designed to help students and aspiring innovators
+          learn, build projects and grow with confidence.
+        </p>
+
+        <div class="course-tags">
+          <span>Artificial Intelligence</span>
+          <span>Python Programming</span>
+          <span>Web Development</span>
+          <span>Emerging Technologies</span>
+        </div>
+
+        <a href="academy/" class="btn btn-primary">
+          Explore Dronski Academy <span>↗</span>
+        </a>
       </div>
+
+      <div class="academy-visual reveal">
+        <div class="academy-orbit orbit-one"></div>
+        <div class="academy-orbit orbit-two"></div>
+        <div class="academy-center">
+          <span>DA</span>
+          <small>LEARN • BUILD • GROW</small>
+        </div>
+        <div class="orbit-label label-ai">AI & ML</div>
+        <div class="orbit-label label-python">PYTHON</div>
+        <div class="orbit-label label-code">CODING</div>
+      </div>
+    </section>
+
+    <!-- SUPPORT -->
+    <section class="support-section section reveal">
+      <div class="section-label">04 / OUR ECOSYSTEM</div>
+      <h2>Growing through collaboration.</h2>
+      <p class="support-description">
+        Connected with STPI FASAL Centre of Excellence, Pune.
+      </p>
+
+      <div class="support-logo">
+        <img src="public/assests/stpi_fasal.jpg" alt="STPI FASAL logo" loading="lazy">
+        <span>STPI FASAL COE • PUNE</span>
+      </div>
+    </section>
+
+    <!-- CAREERS -->
+    <section class="careers-section section" id="careers">
+      <div class="section-label reveal">05 / WORK WITH US</div>
+
+      <div class="section-heading reveal">
+        <div>
+          <h2>Build the future<br>with Dronski.</h2>
+          <p>Bring your curiosity, skills and ideas to our team.</p>
+        </div>
+      </div>
+
+      <div class="career-grid">
+        <article class="career-card reveal">
+          <span class="career-icon">↗</span>
+          <span class="category">ENGINEERING</span>
+          <h3>Drone Engineering Intern</h3>
+          <p>Explore UAV systems, flight optimization and hardware integration.</p>
+        </article>
+
+        <article class="career-card reveal">
+          <span class="career-icon">✳</span>
+          <span class="category">INTELLIGENCE</span>
+          <h3>AI / Data Intern</h3>
+          <p>Work on intelligent analytics, machine learning and data-driven solutions.</p>
+        </article>
+
+        <article class="career-card reveal">
+          <span class="career-icon">⌘</span>
+          <span class="category">ELECTRONICS</span>
+          <h3>Embedded Systems Intern</h3>
+          <p>Explore sensors, MPPT systems and real-time embedded applications.</p>
+        </article>
+      </div>
+
+      <a href="https://forms.gle/ePt4nNjs1zDWAzh87"
+         class="btn btn-primary career-button"
+         target="_blank" rel="noopener noreferrer">
+        Apply for Opportunities ↗
+      </a>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact-section" id="contact">
+      <div class="section-label reveal">06 / GET IN TOUCH</div>
+
+      <div class="contact-layout reveal">
+        <div>
+          <h2>Have an idea?<br><span>Let's build it.</span></h2>
+          <p>Connect with Dronski for collaborations, opportunities and enquiries.</p>
+        </div>
+
+        <div class="contact-details">
+          <span class="category">EMAIL US</span>
+          <a href="mailto:dronskipvtltd@gmail.com">dronskipvtltd@gmail.com</a>
+          <span class="category location-label">LOCATION</span>
+          <p>India</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <a class="footer-brand" href="#home">DRONSKI<span>.</span></a>
+
+    <p>Engineering ideas. Empowering futures.</p>
+
+    <div class="footer-links">
+      <a href="#home">Home</a>
+      <a href="#technology">Technology</a>
+      <a href="academy/">Academy</a>
+      <a href="#careers">Careers</a>
+      <a href="#contact">Contact</a>
     </div>
 
-  </div>
+    <div class="footer-bottom">
+      <span>© 2026 Dronski Private Limited. All rights reserved.</span>
+      <a href="academy/">Dronski Academy ↗</a>
+    </div>
+  </footer>
 
-  <br><br>
+  <script>
+    // Mobile navigation
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
 
-  <!-- REPLACE LINK BELOW WITH YOUR GOOGLE FORM -->
-  <a href="https://forms.gle/ePt4nNjs1zDWAzh87" target="_blank">
-    <button class="btn">Apply Now</button>
-  </a>
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+    });
 
-</section>
+    navLinks.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+      });
+    });
 
-<!-- CONTACT -->
-<section id="contact" class="reveal">
-  <h2>Contact Us</h2>
-  <p>Email: dronskipvtltd@gmail.com</p>
-  <p>Location: India</p>
-</section>
+    // Reveal animations
+    const revealElements = document.querySelectorAll(".reveal");
 
-<!-- FOOTER -->
-<footer>
-  <p>© 2026 Dronski Private Limited | dronski.in</p>
-</footer>
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("active");
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
 
-<!-- DARK MODE BUTTON -->
-<button class="toggle-btn" onclick="toggleDarkMode()">🌙</button>
-
-<!-- SCRIPTS -->
-<script>
-function reveal(){
-  let reveals=document.querySelectorAll('.reveal');
-  for(let i=0;i<reveals.length;i++){
-    let windowHeight=window.innerHeight;
-    let elementTop=reveals[i].getBoundingClientRect().top;
-    let elementVisible=100;
-    if(elementTop<windowHeight-elementVisible){
-      reveals[i].classList.add('active');
+      revealElements.forEach(element => observer.observe(element));
+    } else {
+      revealElements.forEach(element => element.classList.add("active"));
     }
-  }
-}
-window.addEventListener('scroll',reveal);
-
-function scrollToSection(){
-  document.getElementById("features").scrollIntoView({behavior:"smooth"});
-}
-
-function toggleDarkMode(){
-  document.body.classList.toggle("dark");
-
-  if(document.body.classList.contains("dark")){
-    localStorage.setItem("theme","dark");
-  } else {
-    localStorage.setItem("theme","light");
-  }
-}
-
-window.onload=function(){
-  if(localStorage.getItem("theme")==="dark"){
-    document.body.classList.add("dark");
-  }
-};
-</script>
+  </script>
 
 </body>
 </html>
