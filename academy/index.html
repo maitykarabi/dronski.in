@@ -142,6 +142,7 @@ input:not([type=range]),select,textarea{background:#0b160f;color:var(--text);bor
 .pack-art{background:#08120d;margin:-22px -22px 18px;padding:14px}.pack-art svg{display:block;width:100%;height:150px;fill:none;stroke:#b4f477;stroke-width:2}
 .flux{stroke-dasharray:8 7;animation:dash 1.2s linear infinite}.spin{transform-origin:100px 55px;animation:turn 3s linear infinite}.spin.slow{animation-duration:8s}
 .coil{animation:coil 1.2s infinite}@keyframes turn{to{transform:rotate(360deg)}}@keyframes coil{0%,35%{fill:#b4f477}36%,100%{fill:transparent}}
+.pack-art text{fill:#f3f5ef;stroke:none;font:10px sans-serif;text-anchor:middle}
 </style>
 
 </head>
@@ -153,7 +154,7 @@ input:not([type=range]),select,textarea{background:#0b160f;color:var(--text);bor
     </a>
     <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
     <nav id="mainNav">
-      <a href="#programs">Programs</a><a href="#electrical-package">Electrical + Simulation</a><a href="#why">Why Dronski</a><a href="#method">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
+      <a href="#programs">Programs</a><a href="#ai-packages">AI packages</a><a href="#electrical-package">Electrical + Simulation</a><a href="#why">Why Dronski</a><a href="#method">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
       <a class="nav-cta" href="#register">Get started <span>↗</span></a>
     </nav>
   </header>
@@ -224,11 +225,23 @@ input:not([type=range]),select,textarea{background:#0b160f;color:var(--text);bor
       <p class="fine-print">*Syllabus, tools and sample projects are indicative. Durations are indicative and may change by batch. Course outlines, instructor details and schedules should be confirmed before enrolment.</p>
     </section>
 
+    <section class="section section-wrap" id="ai-packages"><p class="label">02 / Code, automation and AI</p>
+      <div class="section-heading"><h2>From first script<br><span class="gradient-text">to working AI agent.</span></h2><p>Four career-focused packages. Follow them in order or join at your level.</p></div>
+      <div class="pricing-grid packs"><article class="price-card pack"><div class="pack-art"><svg viewBox="0 0 200 110" aria-hidden="true"><rect x="35" y="10" width="130" height="90" rx="5"/><path class="flux" d="M48 30H120"/><path class="flux" d="M62 48H150"/><path class="flux" d="M62 66H110"/><path class="flux" d="M48 84H135"/></svg></div><span class="course-tag">Beginner to intermediate · 6 to 8 weeks*</span><h3>Python Programming Pro</h3>
+<details class="syllabus"><summary>Course modules <span>＋</span></summary><ol><li>Core syntax and data structures</li><li>Functions, modules and OOP</li><li>Files, APIs and error handling</li><li>Git, testing and debugging</li><li>Capstone build</li></ol></details>
+<p class="fit"><b>You’ll build:</b> A tested command-line or web app</p><button type="button" class="button button-primary full-button" data-course="Python Programming Pro">Enquire for fee</button></article><article class="price-card pack"><div class="pack-art"><svg viewBox="0 0 200 110" aria-hidden="true"><path class="flux" d="M30 45H170"/><circle class="coil" style="animation-delay:0s" cx="30" cy="45" r="15"/><text x="30" y="74">Trigger</text><circle class="coil" style="animation-delay:0.4s" cx="100" cy="45" r="15"/><text x="100" y="74">Process</text><circle class="coil" style="animation-delay:0.8s" cx="170" cy="45" r="15"/><text x="170" y="74">Action</text></svg></div><span class="course-tag">Intermediate · 6 weeks*</span><h3>Automation Engineer</h3>
+<details class="syllabus"><summary>Course modules <span>＋</span></summary><ol><li>Process mapping and triggers</li><li>Python scripts for files and email</li><li>APIs, webhooks and JSON</li><li>No-code workflow tools</li><li>Logging, retries and monitoring</li></ol></details>
+<p class="fit"><b>You’ll build:</b> An automated report and notification pipeline</p><button type="button" class="button button-primary full-button" data-course="Automation Engineer">Enquire for fee</button></article><article class="price-card pack"><div class="pack-art"><svg viewBox="0 0 200 110" aria-hidden="true"><path class="flux" d="M20 55H75M125 55H180"/><rect class="spin slow" x="78" y="33" width="44" height="44" rx="8"/><text x="30" y="45">Prompt</text><text x="170" y="45">Output</text></svg></div><span class="course-tag">Intermediate, Python needed · 8 weeks*</span><h3>Generative AI Developer</h3>
+<details class="syllabus"><summary>Course modules <span>＋</span></summary><ol><li>How large language models work</li><li>Prompt design and structured output</li><li>Calling model APIs from Python</li><li>Retrieval (RAG) over your documents</li><li>Evaluation, safety and cost</li></ol></details>
+<p class="fit"><b>You’ll build:</b> A document question-answering assistant</p><button type="button" class="button button-primary full-button" data-course="Generative AI Developer">Enquire for fee</button></article><article class="price-card pack"><div class="pack-art"><svg viewBox="0 0 200 110" aria-hidden="true"><circle class="flux" cx="100" cy="55" r="38"/><circle class="coil" style="animation-delay:0s" cx="100" cy="18" r="15"/><text x="100" y="47"></text><circle class="coil" style="animation-delay:0.4s" cx="137" cy="70" r="15"/><text x="137" y="99"></text><circle class="coil" style="animation-delay:0.8s" cx="63" cy="70" r="15"/><text x="63" y="99"></text><text x="100" y="59">Agent</text></svg></div><span class="course-tag">Advanced, Python and LLM basics · 8 weeks*</span><h3>Agentic AI Builder</h3>
+<details class="syllabus"><summary>Course modules <span>＋</span></summary><ol><li>Agent loops and planning</li><li>Tool calling and MCP</li><li>Memory and context management</li><li>Multi-agent patterns</li><li>Guardrails, testing and human approval</li></ol></details>
+<p class="fit"><b>You’ll build:</b> An agent that researches a topic and drafts a report for review</p><button type="button" class="button button-primary full-button" data-course="Agentic AI Builder">Enquire for fee</button></article></div>
+      <p class="fine-print">*Modules and durations are indicative and confirmed before enrolment.</p></section>
     <section class="section section-wrap electrical-package-section" id="electrical-package">
       <div class="section-heading">
         <div>
           
-          <p class="label">02 / Electrical and simulation</p><h2>Understand circuits.<br><span class="gradient-text">Simulate. Design. Build.</span></h2>
+          <p class="label">03 / Electrical and simulation</p><h2>Understand circuits.<br><span class="gradient-text">Simulate. Design. Build.</span></h2>
         </div>
         <p>A structured learning package that brings electrical fundamentals and electronics simulation together. Learn the concepts, test your designs virtually and apply them through guided mini-projects.</p>
       </div>
@@ -274,7 +287,7 @@ input:not([type=range]),select,textarea{background:#0b160f;color:var(--text);bor
     </section>
 
     <section class="why-section" id="why"><div class="section-wrap">
-      <div class="section-heading"><div><p class="label">03 / Why Dronski</p><h2>More than videos.<br><span class="gradient-text">A learning system.</span></h2></div><p>We combine structured lessons with human guidance and practical work, so learners can turn knowledge into skills they can demonstrate.</p></div>
+      <div class="section-heading"><div><p class="label">04 / Why Dronski</p><h2>More than videos.<br><span class="gradient-text">A learning system.</span></h2></div><p>We combine structured lessons with human guidance and practical work, so learners can turn knowledge into skills they can demonstrate.</p></div>
       <div class="feature-grid">
         <div class="feature-card"><span class="feature-icon">⌘</span><span class="feature-index">01</span><h3>Learn by building</h3><p>Apply each concept through exercises and guided projects instead of only watching lessons.</p></div>
         <div class="feature-card"><span class="feature-icon">◎</span><span class="feature-index">02</span><h3>Guided doubt support</h3><p>Get help when you are stuck through scheduled mentor sessions and a supportive learning community.</p></div>
@@ -284,7 +297,7 @@ input:not([type=range]),select,textarea{background:#0b160f;color:var(--text);bor
     </div></section>
 
     <section class="section section-wrap" id="method">
-      <div class="section-heading"><div><p class="label">04 / How it works</p><h2>From curious to<br><span class="gradient-text">capable.</span></h2></div><p>A simple, supportive path that helps you make progress and demonstrate what you have learned.</p></div>
+      <div class="section-heading"><div><p class="label">05 / How it works</p><h2>From curious to<br><span class="gradient-text">capable.</span></h2></div><p>A simple, supportive path that helps you make progress and demonstrate what you have learned.</p></div>
       <div class="journey">
         <div class="journey-step"><span class="step-no">01</span><div class="step-dot"></div><div><h3>Choose your path</h3><p>Pick a program that matches your current level and goal.</p></div></div>
         <div class="journey-step"><span class="step-no">02</span><div class="step-dot"></div><div><h3>Learn the foundations</h3><p>Build understanding through guided lessons and bite-sized practice.</p></div></div>
@@ -298,7 +311,7 @@ input:not([type=range]),select,textarea{background:#0b160f;color:var(--text);bor
         <div class="section-heading pricing-heading">
           <div>
             
-            <p class="label">05 / Pricing</p><h2>Choose your learning<br><span class="gradient-text">pathway.</span></h2>
+            <p class="label">06 / Pricing</p><h2>Choose your learning<br><span class="gradient-text">pathway.</span></h2>
           </div>
           <p>Start with a focused module, build practical experience, or explore a specialised engineering track. We’ll help you confirm the right batch and learning plan before you enrol.</p>
         </div>
@@ -424,7 +437,7 @@ input:not([type=range]),select,textarea{background:#0b160f;color:var(--text);bor
       <div class="assistant-preview"><div class="assistant-window"><div class="assistant-window-top"><span class="assistant-dot"></span><span>DRONSKI / STUDY COMPANION</span><span class="online-label">DEMO</span></div><div class="chat-bubble bot-bubble">Hi! 👋 I'm your Dronski study companion. What would you like to learn today?</div><div class="chat-bubble user-bubble">I am new to Python. Where should I start?</div><div class="chat-bubble bot-bubble">Start with variables, data types and simple input/output. Then practise conditions, loops and functions. Build a small project after each topic.</div><div class="fake-input">Ask a learning question… <span>↗</span></div></div></div>
     </div></section>
 
-    <section class="section section-wrap faq-section" id="faq"><div class="section-heading"><div><p class="label">06 / FAQ</p><h2>Questions, <span class="gradient-text">answered.</span></h2></div><p>Need something else? Send us an enquiry and we'll help clarify.</p></div>
+    <section class="section section-wrap faq-section" id="faq"><div class="section-heading"><div><p class="label">07 / FAQ</p><h2>Questions, <span class="gradient-text">answered.</span></h2></div><p>Need something else? Send us an enquiry and we'll help clarify.</p></div>
       <div class="faq-list">
         <details><summary>Do I need prior coding experience? <span>＋</span></summary><p>No. Some programs are designed for beginners. Check the entry level listed for each course before enrolling.</p></details>
         <details><summary>Are the courses live or recorded? <span>＋</span></summary><p>Delivery can vary by program and batch. Contact us for the current schedule and whether recordings or live sessions are included.</p></details>
@@ -440,7 +453,7 @@ input:not([type=range]),select,textarea{background:#0b160f;color:var(--text);bor
         <label>Name<input name="name" required autocomplete="name"></label>
         <label>Phone<input name="phone" type="tel" required autocomplete="tel"></label>
         <label>Email<input name="email" type="email" required autocomplete="email"></label>
-        <label>Program<select name="program" id="program"><option>Maxwell FEA Foundations</option><option>Rapid Motor Design: RMxprt</option><option>BLDC Motor Design and FEA</option><option>AI Tools &amp; Prompting</option><option>Python from Zero</option><option>Data Science Essentials</option><option>AI &amp; Workflow Automation</option><option>Electrical &amp; Electronics Simulation Package</option><option>Explore</option><option>Build</option><option>Custom / Team Training</option></select></label>
+        <label>Program<select name="program" id="program"><option>Python Programming Pro</option><option>Automation Engineer</option><option>Generative AI Developer</option><option>Agentic AI Builder</option><option>Maxwell FEA Foundations</option><option>Rapid Motor Design: RMxprt</option><option>BLDC Motor Design and FEA</option><option>AI Tools &amp; Prompting</option><option>Python from Zero</option><option>Data Science Essentials</option><option>AI &amp; Workflow Automation</option><option>Electrical &amp; Electronics Simulation Package</option><option>Explore</option><option>Build</option><option>Custom / Team Training</option></select></label>
         <label class="wide">Message<textarea name="message" rows="3"></textarea></label>
         <button class="button button-primary wide">Open email to send</button>
         <p class="wide" id="formNote" role="status">This opens your email app. Or write to dronskipvtltd@gmail.com.</p>
