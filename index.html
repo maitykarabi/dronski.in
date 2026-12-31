@@ -4,10 +4,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>Dronski | Technology, AI & Innovation</title>
-  <meta name="description" content="Dronski Private Limited explores innovative technology, AI, smart agriculture, drone engineering and future-ready education.">
   <meta name="theme-color" content="#071510">
+  <meta name="description" content="Dronski — technology, AI, drone innovation, smart agriculture and renewable energy solutions.">
+  <title>Dronski | Technology, AI & Innovation</title>
 
   <link rel="icon" href="public/assests/favicon.png">
   <link rel="stylesheet" href="styles.css">
@@ -19,354 +18,294 @@
 
 <body>
 
-<!-- NAVBAR -->
-<nav class="navbar">
-  <a href="#home" class="brand">
-    <img src="public/assests/logo.png" alt="Dronski logo">
-    <div>
-      <strong>DRONSKI</strong>
-      <small>INNOVATION & TECHNOLOGY</small>
-    </div>
-  </a>
+  <!-- NAVIGATION -->
+  <header class="navbar">
+    <a href="#home" class="brand">
+      <img src="public/assests/logo.png" alt="Dronski Logo">
+    </a>
 
-  <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">
-    <span></span><span></span><span></span>
-  </button>
+    <button class="menu-toggle" id="menuToggle"
+      aria-label="Open navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
 
-  <div class="nav-links" id="navLinks">
-    <a href="#home">Home</a>
-    <a href="#about">About</a>
-    <a href="#solutions">Solutions</a>
-    <a href="#academy">Academy</a>
-    <a href="#careers">Careers</a>
-    <a href="#contact">Contact</a>
-    <a href="academy/" class="nav-button">Explore Academy ↗</a>
-  </div>
-</nav>
-
-<main>
-
-<!-- HERO -->
-<header class="hero" id="home">
-  <video class="hero-video" autoplay muted loop playsinline poster="public/assests/agriculture.jpg">
-    <source src="public/assests/video.mp4" type="video/mp4">
-  </video>
-
-  <div class="hero-overlay"></div>
-
-  <div class="hero-inner reveal">
-    <div class="eyebrow"><span></span> INNOVATION STARTS HERE</div>
-
-    <h1>
-      Ideas into<br>
-      <span>Intelligent Reality.</span>
-    </h1>
-
-    <p>
-      We combine technology, engineering and education
-      to create smarter solutions for a better tomorrow.
-    </p>
-
-    <div class="hero-buttons">
-      <a href="#solutions" class="btn btn-primary">Discover Our Work ↗</a>
-      <a href="academy/" class="btn btn-outline">Explore Academy</a>
-    </div>
-
-    <div class="hero-note">
-      <span class="pulse"></span>
-      ENGINEERING THE FUTURE WITH DRONSKI
-    </div>
-  </div>
-
-  <div class="hero-index">01 — 04</div>
-</header>
-
-<!-- ABOUT -->
-<section class="about section" id="about">
-  <div class="section-label">01 / ABOUT DRONSKI</div>
-
-  <div class="about-grid">
-    <div>
-      <h2>
-        We believe technology can
-        <span>change everything.</span>
-      </h2>
-    </div>
-
-    <div class="about-copy">
-      <p>
-        Dronski Private Limited is focused on innovation,
-        engineering and technology-driven development.
-        We explore practical solutions across smart agriculture,
-        drone systems, artificial intelligence and education.
-      </p>
-
-      <p>
-        Our vision is to connect ideas with technology
-        and help create meaningful real-world impact.
-      </p>
-
-      <a href="#contact" class="text-link">Let's connect ↗</a>
-    </div>
-  </div>
-</section>
-
-<!-- SOLUTIONS -->
-<section class="solutions section" id="solutions">
-  <div class="section-label">02 / OUR TECHNOLOGY</div>
-
-  <div class="section-heading">
-    <div>
-      <h2>Technology with purpose.</h2>
-      <p>Exploring ideas and building solutions across emerging fields.</p>
-    </div>
-    <span class="heading-number">01 — 03</span>
-  </div>
-
-  <div class="solution-grid">
-
-    <article class="solution-card">
-      <div class="solution-image">
-        <img src="public/assests/agri-drone.jpg" alt="Agricultural drone" loading="lazy">
-        <span class="card-index">01</span>
-      </div>
-      <div class="solution-content">
-        <span class="category">AERIAL ENGINEERING</span>
-        <h3>Drone Technology</h3>
-        <p>
-          Exploring UAV engineering, efficient flight systems
-          and applications for modern agriculture.
-        </p>
-        <a href="#contact">Explore technology ↗</a>
-      </div>
-    </article>
-
-    <article class="solution-card">
-      <div class="solution-image">
-        <img src="public/assests/agriculture.jpg" alt="Smart agriculture" loading="lazy">
-        <span class="card-index">02</span>
-      </div>
-      <div class="solution-content">
-        <span class="category">AGRICULTURAL INNOVATION</span>
-        <h3>Smart Agriculture</h3>
-        <p>
-          Bringing together monitoring, data and technology
-          for more intelligent agricultural practices.
-        </p>
-        <a href="#contact">Explore technology ↗</a>
-      </div>
-    </article>
-
-    <article class="solution-card">
-      <div class="solution-image">
-        <img src="public/assests/mppt-solar.jpg" alt="Solar energy and MPPT" loading="lazy">
-        <span class="card-index">03</span>
-      </div>
-      <div class="solution-content">
-        <span class="category">ENERGY TECHNOLOGY</span>
-        <h3>Solar & MPPT Systems</h3>
-        <p>
-          Exploring power optimization and sustainable
-          energy engineering for technology applications.
-        </p>
-        <a href="#contact">Explore technology ↗</a>
-      </div>
-    </article>
-
-  </div>
-</section>
-
-<!-- ACADEMY -->
-<section class="academy" id="academy">
-  <div class="academy-background"></div>
-
-  <div class="academy-inner">
-    <div class="academy-copy">
-      <div class="section-label">03 / KNOWLEDGE & EDUCATION</div>
-
-      <div class="academy-badge">
-        <span></span> INTRODUCING DRONSKI ACADEMY
-      </div>
-
-      <h2>
-        Learn skills.<br>
-        <span>Create the future.</span>
-      </h2>
-
-      <p>
-        A learning destination for curious minds, aspiring
-        developers and future innovators. Learn programming,
-        artificial intelligence and emerging technologies
-        through practical learning experiences.
-      </p>
-
-      <div class="academy-courses">
-        <span>Artificial Intelligence</span>
-        <span>Python</span>
-        <span>Web Development</span>
-        <span>Technology</span>
-      </div>
-
-      <a href="academy/" class="btn btn-primary">
-        Visit Dronski Academy ↗
-      </a>
-    </div>
-
-    <div class="academy-art">
-      <div class="academy-ring ring-1"></div>
-      <div class="academy-ring ring-2"></div>
-
-      <div class="academy-logo">
-        <strong>DA</strong>
-        <small>LEARN • BUILD • GROW</small>
-      </div>
-
-      <div class="floating-card floating-ai">✳ AI & ML</div>
-      <div class="floating-card floating-python">&lt;/&gt; PYTHON</div>
-      <div class="floating-card floating-tech">✦ INNOVATION</div>
-    </div>
-  </div>
-</section>
-
-<!-- ECOSYSTEM -->
-<section class="ecosystem section">
-  <div class="section-label">04 / OUR ECOSYSTEM</div>
-
-  <h2>Innovation grows through collaboration.</h2>
-
-  <p>
-    Connected with STPI FASAL Centre of Excellence, Pune.
-  </p>
-
-  <div class="ecosystem-card">
-    <img src="public/assests/stpi_fasal.jpg" alt="STPI FASAL Centre of Excellence" loading="lazy">
-    <div>
-      <strong>STPI FASAL COE</strong>
-      <span>PUNE • INDIA</span>
-    </div>
-  </div>
-</section>
-
-<!-- CAREERS -->
-<section class="careers section" id="careers">
-  <div class="section-label">05 / OPPORTUNITIES</div>
-
-  <div class="section-heading">
-    <div>
-      <h2>Grow with innovation.</h2>
-      <p>Explore opportunities to learn, contribute and build.</p>
-    </div>
-  </div>
-
-  <div class="career-grid">
-    <article class="career-card">
-      <span class="career-symbol">↗</span>
-      <span class="category">ENGINEERING</span>
-      <h3>Drone Engineering Intern</h3>
-      <p>UAV systems, flight optimization and hardware integration.</p>
-    </article>
-
-    <article class="career-card">
-      <span class="career-symbol">✳</span>
-      <span class="category">ARTIFICIAL INTELLIGENCE</span>
-      <h3>AI / Data Intern</h3>
-      <p>Machine learning, intelligent analytics and data-driven projects.</p>
-    </article>
-
-    <article class="career-card">
-      <span class="career-symbol">⌘</span>
-      <span class="category">ELECTRONICS</span>
-      <h3>Embedded Systems Intern</h3>
-      <p>Embedded development, sensors and real-time control systems.</p>
-    </article>
-  </div>
-
-  <a href="https://forms.gle/ePt4nNjs1zDWAzh87"
-     target="_blank"
-     rel="noopener noreferrer"
-     class="btn btn-primary apply-button">
-    Apply for Opportunities ↗
-  </a>
-</section>
-
-<!-- CONTACT -->
-<section class="contact" id="contact">
-  <div class="contact-inner">
-    <div>
-      <div class="section-label">06 / CONTACT</div>
-      <h2>
-        Have something<br>
-        <span>in mind?</span>
-      </h2>
-      <p>Let's connect and explore what's possible together.</p>
-    </div>
-
-    <div class="contact-info">
-      <span class="category">EMAIL</span>
-      <a href="mailto:dronskipvtltd@gmail.com">
-        dronskipvtltd@gmail.com
-      </a>
-
-      <span class="category">LOCATION</span>
-      <p>India</p>
-    </div>
-  </div>
-</section>
-
-</main>
-
-<!-- FOOTER -->
-<footer class="footer">
-  <div class="footer-top">
-    <div>
-      <a href="#home" class="footer-logo">DRONSKI<span>.</span></a>
-      <p>Engineering ideas. Empowering futures.</p>
-    </div>
-
-    <div class="footer-navigation">
+    <nav class="nav-links" id="navLinks">
+      <a href="#home">Home</a>
       <a href="#about">About</a>
-      <a href="#solutions">Technology</a>
+      <a href="#solutions">Solutions</a>
       <a href="academy/">Academy</a>
       <a href="#careers">Careers</a>
       <a href="#contact">Contact</a>
+      <a href="academy/" class="nav-cta">Explore Academy ↗</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <video class="hero-video" autoplay muted loop playsinline poster="public/assests/agriculture.jpg">
+        <source src="public/assests/video.mp4" type="video/mp4">
+      </video>
+
+      <div class="hero-overlay"></div>
+
+      <div class="hero-content">
+        <p class="eyebrow">TECHNOLOGY · INTELLIGENCE · INNOVATION</p>
+
+        <h1>
+          Ideas into<br>
+          <span>Intelligent Reality.</span>
+        </h1>
+
+        <p class="hero-description">
+          Building technology-driven solutions for a smarter,
+          more sustainable and connected future.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#solutions" class="button button-primary">Explore Solutions ↗</a>
+          <a href="academy/" class="button button-outline">Discover Academy</a>
+        </div>
+      </div>
+
+      <div class="hero-bottom">
+        <span>ENGINEERING WHAT'S NEXT</span>
+        <span>01 / 04</span>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section about-section" id="about">
+      <div class="section-label">01 — WHO WE ARE</div>
+
+      <div class="about-grid">
+        <div>
+          <p class="eyebrow">WELCOME TO DRONSKI</p>
+          <h2>Innovation with<br><span>real-world impact.</span></h2>
+        </div>
+
+        <div class="about-copy">
+          <p>
+            Dronski is a technology-focused company working at the
+            intersection of innovation, engineering and intelligent systems.
+          </p>
+
+          <p>
+            We explore and develop solutions across drone technology,
+            smart agriculture, renewable energy and emerging technologies.
+            Our goal is to turn ideas into practical solutions that make
+            a meaningful difference.
+          </p>
+
+          <a href="#contact" class="text-link">Connect with us ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOLUTIONS -->
+    <section class="section solutions-section" id="solutions">
+      <div class="section-heading">
+        <div>
+          <div class="section-label">02 — WHAT WE DO</div>
+          <p class="eyebrow">OUR TECHNOLOGY AREAS</p>
+          <h2>Solutions for a<br><span>changing world.</span></h2>
+        </div>
+
+        <p class="section-intro">
+          Exploring technology that connects innovation with
+          everyday challenges.
+        </p>
+      </div>
+
+      <div class="solutions-grid">
+
+        <article class="solution-card">
+          <div class="card-image">
+            <img src="public/assests/agri-drone.jpg" alt="Agricultural drone technology">
+            <span class="card-number">01</span>
+          </div>
+          <div class="card-content">
+            <p class="eyebrow">AERIAL TECHNOLOGY</p>
+            <h3>Drone Technology</h3>
+            <p>
+              Exploring intelligent aerial systems and drone-based
+              applications for industry and agriculture.
+            </p>
+          </div>
+        </article>
+
+        <article class="solution-card">
+          <div class="card-image">
+            <img src="public/assests/agriculture.jpg" alt="Smart agriculture">
+            <span class="card-number">02</span>
+          </div>
+          <div class="card-content">
+            <p class="eyebrow">AGRI INNOVATION</p>
+            <h3>Smart Agriculture</h3>
+            <p>
+              Bringing technology and data-driven thinking into
+              modern agricultural practices.
+            </p>
+          </div>
+        </article>
+
+        <article class="solution-card">
+          <div class="card-image">
+            <img src="public/assests/mppt-solar.jpg" alt="Solar energy technology">
+            <span class="card-number">03</span>
+          </div>
+          <div class="card-content">
+            <p class="eyebrow">CLEAN ENERGY</p>
+            <h3>Solar & MPPT</h3>
+            <p>
+              Exploring renewable energy systems and efficient
+              power management technologies.
+            </p>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ACADEMY -->
+    <section class="academy-section" id="academy">
+      <div class="academy-inner">
+        <div class="academy-symbol">DA<span>.</span></div>
+
+        <div class="academy-copy">
+          <p class="eyebrow">LEARN · BUILD · INNOVATE</p>
+          <h2>Introducing<br><span>Dronski Academy.</span></h2>
+          <p>
+            A learning and innovation initiative focused on technology,
+            practical skills, emerging industries and the next generation
+            of innovators.
+          </p>
+
+          <a href="academy/" class="button button-primary">
+            Enter Dronski Academy ↗
+          </a>
+        </div>
+
+        <div class="academy-decoration">
+          <span>LEARN</span>
+          <span>CREATE</span>
+          <span>BUILD</span>
+          <span>GROW</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ECOSYSTEM -->
+    <section class="section ecosystem-section">
+      <div class="section-label">03 — OUR ECOSYSTEM</div>
+
+      <div class="ecosystem-grid">
+        <div>
+          <p class="eyebrow">COLLABORATION & INNOVATION</p>
+          <h2>Growing through<br><span>innovation.</span></h2>
+          <p class="body-copy">
+            We believe meaningful innovation grows through collaboration,
+            experimentation and the exchange of ideas.
+          </p>
+        </div>
+
+        <div class="ecosystem-image">
+          <img src="public/assests/stpi_fasal.jpg"
+            alt="Dronski innovation ecosystem">
+        </div>
+      </div>
+    </section>
+
+    <!-- CAREERS -->
+    <section class="careers-section" id="careers">
+      <div class="careers-inner">
+        <p class="eyebrow">BUILD THE FUTURE WITH US</p>
+        <h2>Curious minds.<br><span>Bold possibilities.</span></h2>
+        <p>
+          Interested in technology, innovation and solving real-world
+          problems? Explore opportunities to connect with Dronski.
+        </p>
+
+        <a
+          href="https://forms.gle/ePt4nNjs1zDWAzh87"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="button button-primary">
+          Explore Opportunities ↗
+        </a>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section contact-section" id="contact">
+      <div class="section-label">04 — GET IN TOUCH</div>
+
+      <div class="contact-grid">
+        <div>
+          <p class="eyebrow">LET'S CONNECT</p>
+          <h2>Have an idea?<br><span>Let's talk.</span></h2>
+          <p class="body-copy">
+            For enquiries, collaborations and conversations,
+            reach out to our team.
+          </p>
+        </div>
+
+        <div class="contact-details">
+          <span class="contact-label">EMAIL</span>
+          <a href="mailto:dronskipvtltd@gmail.com">
+            dronskipvtltd@gmail.com ↗
+          </a>
+          <span class="contact-label">WEBSITE</span>
+          <p>www.dronski.in</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <a href="#home" class="footer-brand">
+      <img src="public/assests/logo.png" alt="Dronski">
+    </a>
+
+    <p>Technology for a smarter tomorrow.</p>
+
+    <div class="footer-links">
+      <a href="#about">About</a>
+      <a href="#solutions">Solutions</a>
+      <a href="academy/">Academy</a>
+      <a href="#contact">Contact</a>
     </div>
-  </div>
 
-  <div class="footer-bottom">
-    <span>© 2026 Dronski Private Limited. All rights reserved.</span>
-    <a href="academy/">Dronski Academy ↗</a>
-  </div>
-</footer>
+    <p class="copyright">
+      © <span id="year"></span> Dronski. All rights reserved.
+    </p>
+  </footer>
 
-<script>
-  const menuToggle = document.getElementById("menuToggle");
-  const navLinks = document.getElementById("navLinks");
+  <!-- JAVASCRIPT -->
+  <script>
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
 
-  menuToggle.addEventListener("click", () => {
-    const open = navLinks.classList.toggle("open");
-    menuToggle.setAttribute("aria-expanded", String(open));
-  });
-
-  navLinks.querySelectorAll("a").forEach(link => {
-    link.addEventListener("click", () => {
-      navLinks.classList.remove("open");
-      menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.addEventListener("click", function () {
+      const isOpen = navLinks.classList.toggle("open");
+      menuToggle.classList.toggle("active", isOpen);
+      menuToggle.setAttribute("aria-expanded", isOpen);
     });
-  });
 
-  const revealObserver = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("active");
-        revealObserver.unobserve(entry.target);
-      }
+    document.querySelectorAll(".nav-links a").forEach(function(link) {
+      link.addEventListener("click", function() {
+        navLinks.classList.remove("open");
+        menuToggle.classList.remove("active");
+        menuToggle.setAttribute("aria-expanded", "false");
+      });
     });
-  }, { threshold: 0.12 });
 
-  document.querySelectorAll(".reveal").forEach(element => {
-    revealObserver.observe(element);
-  });
-</script>
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+  </script>
 
 </body>
 </html>
