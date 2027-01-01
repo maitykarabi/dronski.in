@@ -149,6 +149,14 @@ input:not([type=range]),select,textarea{background:#0b160f;color:var(--text);bor
 .bundle{margin-top:20px;padding:16px 20px;border:2px solid var(--blue)}.pack .price{margin-top:12px}
 @media(max-width:980px){.intern .section-wrap{grid-template-columns:1fr}}
 .ticker,.ticker *{color:#08120d}
+.ny{background:linear-gradient(120deg,#2a2108,#08120d 55%,#122b18);border-block:1px solid #e9c46a;padding:44px 0;position:relative;overflow:hidden}
+.ny[hidden]{display:none}.ny .section-wrap{display:grid;grid-template-columns:1.3fr .7fr;gap:28px;align-items:center}
+.ny::after{content:"✦  ·  ✧    ·   ✦ ·    ✧   ·  ✦    ·  ✧";position:absolute;top:8px;left:0;width:100%;color:#e9c46a;letter-spacing:2em;white-space:nowrap;animation:pulse 2.5s infinite;pointer-events:none}
+.ny-tag,.ny em{color:#e9c46a;font-style:normal}.ny-tag{font-weight:800;margin-bottom:8px}.ny-side{text-align:center}
+#countdown{display:flex;justify-content:center;gap:10px;margin-bottom:18px}#countdown span{border:1px solid #e9c46a;border-radius:4px;padding:10px;min-width:68px;font-size:.75rem}#countdown b{display:block;font-size:1.6rem;color:#e9c46a}
+.ny .button{color:#e9c46a;margin:4px}.ny-terms{grid-column:1/-1;font-size:.78rem;color:#a5b2a8}
+.price s{font-size:1rem;color:#a5b2a8}.off{display:inline-block;background:#e9c46a;color:#08120d;font-size:.72rem;font-weight:800;padding:2px 8px;border-radius:3px}
+@media(max-width:980px){.ny .section-wrap{grid-template-columns:1fr}}
 </style>
 
 </head>
@@ -186,6 +194,11 @@ input:not([type=range]),select,textarea{background:#0b160f;color:var(--text);bor
 
     <section class="ticker" aria-label="Topics"><div class="ticker-track"><span>ARTIFICIAL INTELLIGENCE</span><i>✳</i><span>PYTHON DEVELOPMENT</span><i>✳</i><span>DATA SCIENCE</span><i>✳</i><span>AI AUTOMATION</span><i>✳</i><span>ELECTRICAL SIMULATION</span><i>✳</i><span>PCB DESIGN</span><i>✳</i><span>REAL-WORLD PROJECTS</span><i>✳</i><span>ARTIFICIAL INTELLIGENCE</span><i>✳</i><span>PYTHON DEVELOPMENT</span><i>✳</i></div></section>
 
+    <section class="ny" id="offer" hidden><div class="section-wrap">
+      <div><p class="ny-tag">✦ New Year Offer 2027</p><h2>Start the year with a new skill. <em>Save 20%.</em></h2>
+      <p>On AI, motor design and electrical simulation packages and bundles. Enquire by 31 January 2027.</p></div>
+      <div class="ny-side"><div id="countdown" role="timer"></div><a class="button" href="#ai-packages">AI packages</a> <a class="button" href="#electrical-package">Electrical packages</a></div>
+      <p class="ny-terms">Applies to new enrolments. Not combinable with other discounts, apart from the bundle price shown. Short courses and other plans are not included.</p></div></section>
     <section class="intern" id="internship"><div class="section-wrap"><div><p class="label">Internship opportunity</p><h2>Top 3 in every batch solve real problems at Dronski.</h2>
       <p>A 3-month internship working on live challenges, plus certificates.</p><a class="button button-primary" href="#register">Join the next batch</a></div>
       <ol><li><b>Learn and get assessed:</b> final project 60%, assessments 25%, participation 15%.</li><li><b>Top 3 are selected</b> from each program batch.</li><li><b>3-month internship</b> with a mentor, followed by an internship certificate.</li><li><b>Every learner</b> who completes the program receives a completion certificate.</li></ol>
@@ -541,6 +554,26 @@ const answers=[
 function ask(q){say(q,'user');const wait=say('Typing…','bot');setTimeout(()=>wait.textContent=(answers.find(a=>a[0].test(q))||[,'Tell me your level and goal, or send an enquiry and a mentor can help.'])[1],600)}
 $$('[data-prompt]').forEach(b=>b.onclick=()=>ask(b.dataset.prompt));
 $('#assistantForm').onsubmit=e=>{e.preventDefault();const i=$('#assistantInput');if(i.value.trim())ask(i.value.trim());i.value=''};
+// New Year offer: switches itself off after the end date
+(()=>{
+  const end=new Date('2027-01-31T23:59:59+05:30');
+  if(Date.now()>end) return;
+  const band=document.getElementById('offer'); band.hidden=false;
+  document.querySelector('.announcement').innerHTML='✦ New Year Offer: 20% off career packages until 31 January · <a href="#offer"><u>See details</u></a>';
+  const deal={'₹4,999':'₹3,999','₹5,999':'₹4,799','₹9,999':'₹7,999','₹12,999':'₹10,399'};
+  document.querySelectorAll('.pack .price').forEach(p=>{const old=p.firstChild.textContent.trim(); if(deal[old]) p.innerHTML=`<s>${old}</s> ${deal[old]} <span>per learner</span> <em class="off">20% OFF</em>`});
+  const b=document.querySelectorAll('.bundle');
+  if(b[0]) b[0].innerHTML='<b>All four AI packages: <s>₹28,999</s> ₹23,199</b> (save ₹3,997 on the ₹27,196 offer total)';
+  if(b[1]) b[1].innerHTML='<b>All three motor packages: <s>₹17,999</s> ₹14,399</b> (save ₹2,398 on the ₹16,797 offer total)';
+  const walk=document.createTreeWalker(document.querySelector('main'),NodeFilter.SHOW_TEXT);
+  for(let n;(n=walk.nextNode());) n.textContent=n.textContent.replace('From ₹6,999','From ₹5,599 (20% off)').replace('Enquire: ₹6,999','Enquire: ₹5,599 (20% off)');
+  const tag=Object.assign(document.createElement('input'),{type:'hidden',name:'offer',value:'New Year 2027'});
+  document.getElementById('enquiryForm').append(tag);
+  const clock=document.getElementById('countdown');
+  function tick(){let s=Math.max(0,Math.floor((end-Date.now())/1000));
+    clock.innerHTML=[['days',86400],['hours',3600],['mins',60],['secs',1]].map(([l,u])=>{const v=Math.floor(s/u);s%=u;return `<span><b>${v}</b>${l}</span>`}).join('')}
+  tick(); setInterval(tick,1000);
+})();
 </script>
 </body>
 </html>
